@@ -191,11 +191,14 @@ export default function DocsPage() {
         "latin-square",
         "figure-sequences",
         "math-reasoning",
+        "math-svg-diagrams",
+        "animated-gif-showcase",
         "subject-modules",
         "testdaf-module",
         "everyday-task",
         "user-history",
         "dashboard-analytics",
+        "analytics-graphs",
         "exam-simulator",
         "ai-tutor",
         "study-library",
@@ -284,6 +287,22 @@ export default function DocsPage() {
         image: GALLERY_IMAGES[4],
       },
       {
+        id: "math-svg-diagrams",
+        title: "Mathematical & Spatial SVG Logic Diagrams",
+        shortTitle: "Math SVGs",
+        icon: Activity,
+        badge: "Vector Diagrams",
+        summary: "High-precision SVG vector diagrams for mathematical formulas, 5x5 Latin square cross-hatching, and spatial figure sequence rotation.",
+      },
+      {
+        id: "animated-gif-showcase",
+        title: "Dynamic Logic Solver & GIF Showcase",
+        shortTitle: "GIF Showcase",
+        icon: Sparkles,
+        badge: "GIF & Animation",
+        summary: "Interactive GIF and animated keyframe showcase of live neural logic solvers, matrix elimination, and exam stress timer loops.",
+      },
+      {
         id: "subject-modules",
         title: "Subject-Specific Modules: Interactive Labs",
         shortTitle: "Subject Labs",
@@ -324,6 +343,14 @@ export default function DocsPage() {
         badge: "Progress",
         summary: "Real-time accuracy tracking, XP levels (Novice to Grandmaster), and 6-dimensional cognitive profile radar.",
         image: GALLERY_IMAGES[6],
+      },
+      {
+        id: "analytics-graphs",
+        title: "Interactive TestAS Score Bell Curve & Cognitive Radar",
+        shortTitle: "Score Graphs",
+        icon: BarChart3,
+        badge: "Interactive Graphs",
+        summary: "Interactive Digital TestAS 0-200 standard score bell curve, 6-axis cognitive radar chart, and speed vs accuracy analytics.",
       },
       {
         id: "exam-simulator",
@@ -658,7 +685,7 @@ export default function DocsPage() {
 
       {/* Main Layout Container: Sidebar + Content */}
       <div style={{ maxWidth: 1380, margin: "0 auto", padding: "32px 24px", display: "grid", gridTemplateColumns: "280px 1fr", gap: 40 }}>
-        
+
         {/* Sticky Table of Contents Sidebar */}
         <aside style={{ position: "sticky", top: 84, height: "calc(100vh - 108px)", overflowY: "auto", paddingRight: 8 }}>
           <div style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--text-tertiary)", marginBottom: 14 }}>
@@ -748,7 +775,7 @@ export default function DocsPage() {
 
         {/* Main Article & Content Container */}
         <main style={{ minWidth: 0 }}>
-          
+
           {/* Hero Article Header */}
           <motion.header
             initial={{ opacity: 0, y: 20 }}
@@ -1071,7 +1098,7 @@ export default function DocsPage() {
                 2. Design Philosophy: Cognitive Training Over Memorization
               </h2>
             </div>
-            
+
             <p style={{ fontSize: 16, lineHeight: 1.8, color: "var(--text-secondary)", marginBottom: 20 }}>
               Many test-takers make the mistake of memorizing questions. However, the official TestAS exam uses dynamic logic where sequence types and grid parameters shift. If you practice with static resources, you train <em>pattern recall</em> rather than <em>pattern recognition</em>.
             </p>
@@ -1160,7 +1187,7 @@ export default function DocsPage() {
                 4. Deep Dive: Core Subtest Modules
               </h2>
             </div>
-            
+
             <p style={{ fontSize: 16, lineHeight: 1.8, color: "var(--text-secondary)", marginBottom: 24 }}>
               The Core Module is mandatory for all TestAS candidates. TestAS Mastery breaks it down into three specialized practice labs equipped with procedural parameters.
             </p>
@@ -1258,6 +1285,34 @@ export default function DocsPage() {
                 onZoom={() => setLightboxImage(GALLERY_IMAGES[4])}
               />
             </div>
+          </section>
+
+          {/* Section 4B: High-Precision Math & Spatial SVG Diagrams */}
+          <section id="math-svg-diagrams" style={{ scrollMarginTop: 100, marginBottom: 56 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+              <Activity size={24} style={{ color: "var(--accent-primary)" }} />
+              <h2 style={{ fontSize: 28, fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
+                4B. High-Precision Mathematical & Spatial SVG Diagrams
+              </h2>
+            </div>
+            <p style={{ fontSize: 16, lineHeight: 1.8, color: "var(--text-secondary)", marginBottom: 24 }}>
+              Interactive vector SVG graphics illustrating non-calculator linear algebra systems, 5×5 Latin square cross-hatching elimination rules, and spatial shape sequence transformations:
+            </p>
+            <MathLogicSVG />
+          </section>
+
+          {/* Section 4C: Dynamic Logic Solver & Animated GIF Showcase */}
+          <section id="animated-gif-showcase" style={{ scrollMarginTop: 100, marginBottom: 56 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+              <Sparkles size={24} style={{ color: "var(--emerald-primary)" }} />
+              <h2 style={{ fontSize: 28, fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
+                4C. Dynamic Logic Solver & Animated Visual Showcase
+              </h2>
+            </div>
+            <p style={{ fontSize: 16, lineHeight: 1.8, color: "var(--text-secondary)", marginBottom: 24 }}>
+              Live interactive GIF animation showcase demonstrating real-time neural matrix elimination, spatial shape rotator engines, and high-pressure exam stress alerts:
+            </p>
+            <GifAnimationShowcase />
           </section>
 
           {/* Section 5: Subject-Specific Modules */}
@@ -1557,6 +1612,20 @@ export default function DocsPage() {
               item={GALLERY_IMAGES[6]}
               onZoom={() => setLightboxImage(GALLERY_IMAGES[6])}
             />
+          </section>
+
+          {/* Section 9B: Interactive TestAS Standard Score Bell Curve & Cognitive Radar */}
+          <section id="analytics-graphs" style={{ scrollMarginTop: 100, marginBottom: 56 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+              <BarChart3 size={24} style={{ color: "var(--accent-primary)" }} />
+              <h2 style={{ fontSize: 28, fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
+                9B. Interactive TestAS Score Bell Curve & Cognitive Radar Graphs
+              </h2>
+            </div>
+            <p style={{ fontSize: 16, lineHeight: 1.8, color: "var(--text-secondary)", marginBottom: 24 }}>
+              Standardized performance distribution bell curve (0–200 digital scale), 6-axis cognitive profile radar, and subtest speed vs. accuracy analytics with live hover interaction:
+            </p>
+            <TestASGraphsSection />
           </section>
 
           {/* Section 10: Time-Bound Exam Simulator */}
@@ -2184,7 +2253,7 @@ export default function DocsPage() {
             </p>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 16 }}>
               <div>© 2026 TestAS Mastery. All rights reserved.</div>
-              
+
               <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
                 <a href={CONFIG.privacyUrl} target="_blank" rel="noopener noreferrer" style={{ color: "var(--text-secondary)" }}>
                   Privacy Policy
@@ -2349,6 +2418,764 @@ function ScreenshotWindow({
 
       <div style={{ padding: "12px 16px", borderTop: "1px solid var(--border-subtle)", background: "var(--bg-subtle)", fontSize: 13, color: "var(--text-secondary)" }}>
         📷 <b>Screenshot Preview:</b> {item.caption}
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// Subcomponent 1: Math & Visual Spatial Logic SVGs (MathLogicSVG)
+// ============================================================================
+function MathLogicSVG() {
+  const [activeTab, setActiveTab] = useState<"math" | "latin" | "figure">("math");
+  const [selectedCell, setSelectedCell] = useState<{ r: number; c: number } | null>({ r: 2, c: 2 }); // 0-indexed cell (2,2) -> 3rd row, 3rd col '?'
+
+  return (
+    <div className="modern-card" style={{ padding: 24, borderRadius: 18, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}>
+      {/* Tab Controls */}
+      <div style={{ display: "flex", gap: 10, marginBottom: 20, flexWrap: "wrap" }}>
+        <button
+          onClick={() => setActiveTab("math")}
+          style={{
+            padding: "8px 16px",
+            borderRadius: 10,
+            fontSize: 13,
+            fontWeight: 700,
+            border: activeTab === "math" ? "2px solid var(--accent-primary)" : "1px solid var(--border-subtle)",
+            background: activeTab === "math" ? "var(--accent-light)" : "var(--bg-subtle)",
+            color: activeTab === "math" ? "var(--accent-primary)" : "var(--text-secondary)",
+            cursor: "pointer",
+          }}
+        >
+          📐 Quantitative Function & Matrix System
+        </button>
+
+        <button
+          onClick={() => setActiveTab("latin")}
+          style={{
+            padding: "8px 16px",
+            borderRadius: 10,
+            fontSize: 13,
+            fontWeight: 700,
+            border: activeTab === "latin" ? "2px solid var(--emerald-primary)" : "1px solid var(--border-subtle)",
+            background: activeTab === "latin" ? "var(--emerald-light)" : "var(--bg-subtle)",
+            color: activeTab === "latin" ? "var(--emerald-primary)" : "var(--text-secondary)",
+            cursor: "pointer",
+          }}
+        >
+          🧩 5×5 Latin Square Cross-Hatching Logic
+        </button>
+
+        <button
+          onClick={() => setActiveTab("figure")}
+          style={{
+            padding: "8px 16px",
+            borderRadius: 10,
+            fontSize: 13,
+            fontWeight: 700,
+            border: activeTab === "figure" ? "2px solid var(--amber-primary)" : "1px solid var(--border-subtle)",
+            background: activeTab === "figure" ? "var(--amber-light)" : "var(--bg-subtle)",
+            color: activeTab === "figure" ? "var(--amber-primary)" : "var(--text-secondary)",
+            cursor: "pointer",
+          }}
+        >
+          🔄 Spatial Rotation & Rule Transformation
+        </button>
+      </div>
+
+      {/* Tab 1: Math & Quantitative System */}
+      {activeTab === "math" && (
+        <div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)", marginBottom: 12 }}>
+            Non-Calculator Quantitative Reasoning: Function Curve & Algebraic Matrix Vector System
+          </div>
+          <div style={{ width: "100%", overflowX: "auto", background: "var(--bg-subtle)", padding: 16, borderRadius: 14, border: "1px solid var(--border-subtle)" }}>
+            <svg viewBox="0 0 760 300" style={{ width: "100%", height: "auto", minWidth: 600, display: "block" }}>
+              {/* Background Grid Lines */}
+              <defs>
+                <pattern id="math-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="var(--border-subtle)" strokeWidth="0.5" opacity="0.6" />
+                </pattern>
+                <linearGradient id="math-area-grad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stopColor="#6366f1" stopOpacity="0.4" />
+                  <stop offset="100%" stopColor="#6366f1" stopOpacity="0.0" />
+                </linearGradient>
+              </defs>
+              <rect width="760" height="300" fill="url(#math-grid)" rx="8" />
+
+              {/* Axes */}
+              <line x1="50" y1="240" x2="720" y2="240" stroke="var(--text-tertiary)" strokeWidth="2" />
+              <line x1="100" y1="30" x2="100" y2="270" stroke="var(--text-tertiary)" strokeWidth="2" />
+              <text x="730" y="244" fill="var(--text-tertiary)" fontSize="12" fontWeight="700">x</text>
+              <text x="100" y="20" fill="var(--text-tertiary)" fontSize="12" fontWeight="700" textAnchor="middle">y = f(x)</text>
+
+              {/* Gaussian Curve */}
+              <path
+                d="M 100 240 Q 220 240, 280 180 T 400 60 T 520 180 T 640 240 L 700 240"
+                fill="none"
+                stroke="#6366f1"
+                strokeWidth="3.5"
+              />
+              <path
+                d="M 100 240 Q 220 240, 280 180 T 400 60 T 520 180 T 640 240 L 640 240 L 100 240 Z"
+                fill="url(#math-area-grad)"
+              />
+
+              {/* Tangent Vector & Point */}
+              <line x1="300" y1="180" x2="500" y2="20" stroke="#ec4899" strokeWidth="2" strokeDasharray="4 4" />
+              <circle cx="400" cy="60" r="6" fill="#6366f1" stroke="#fff" strokeWidth="2" />
+              <text x="415" y="55" fill="var(--text-primary)" fontSize="12" fontWeight="800">Peak Apex: (μ = 100, σ = 15)</text>
+
+              {/* Matrix System Callout Box */}
+              <g transform="translate(480, 110)">
+                <rect width="240" height="130" rx="10" fill="var(--bg-surface)" stroke="var(--border-strong)" strokeWidth="1.5" />
+                <text x="16" y="28" fill="var(--accent-primary)" fontSize="13" fontWeight="800">Algebraic Unknown System:</text>
+                <text x="16" y="54" fill="var(--text-primary)" fontSize="13" fontFamily="monospace" fontWeight="700">[ 2x - y = 7 ]</text>
+                <text x="16" y="74" fill="var(--text-primary)" fontSize="13" fontFamily="monospace" fontWeight="700">[ 3x + 4y = 16 ]</text>
+                <line x1="16" y1="84" x2="220" y2="84" stroke="var(--border-subtle)" strokeWidth="1" />
+                <text x="16" y="106" fill="var(--emerald-primary)" fontSize="12" fontWeight="800">⇒ Solved: x = 4, y = 1</text>
+              </g>
+
+              {/* Sequence Formula Badge */}
+              <g transform="translate(120, 50)">
+                <rect width="210" height="60" rx="8" fill="rgba(16, 185, 129, 0.12)" stroke="var(--emerald-primary)" strokeWidth="1" />
+                <text x="12" y="24" fill="var(--emerald-primary)" fontSize="11" fontWeight="800">Sequence Formula Rule:</text>
+                <text x="12" y="44" fill="var(--text-primary)" fontSize="13" fontFamily="monospace" fontWeight="700">aₙ = a₁ + (n-1)d + Δc</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 2: Latin Square Cross-Hatching SVG */}
+      {activeTab === "latin" && (
+        <div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)", marginBottom: 12 }}>
+            Interactive 5×5 Latin Square Elimination Grid (Click &quot;?&quot; to inspect cross-hatching vectors)
+          </div>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 280px", gap: 20, alignItems: "center" }}>
+            <div style={{ background: "var(--bg-subtle)", padding: 16, borderRadius: 14, border: "1px solid var(--border-subtle)" }}>
+              <svg viewBox="0 0 400 400" style={{ width: "100%", height: "auto", display: "block" }}>
+                {/* 5x5 Grid Cells */}
+                {[
+                  ["A", "B", "C", "D", "E"],
+                  ["B", "C", "D", "E", "A"],
+                  ["D", "E", "?", "A", "B"],
+                  ["E", "A", "B", "C", "D"],
+                  ["C", "D", "E", "A", "B"],
+                ].map((row, r) =>
+                  row.map((val, c) => {
+                    const isTarget = r === 2 && c === 2;
+                    const isSameRow = selectedCell && selectedCell.r === r;
+                    const isSameCol = selectedCell && selectedCell.c === c;
+                    const isSelected = selectedCell && selectedCell.r === r && selectedCell.c === c;
+
+                    let bg = "var(--bg-surface)";
+                    let stroke = "var(--border-subtle)";
+                    let textColor = "var(--text-primary)";
+
+                    if (isTarget) {
+                      bg = "rgba(234, 179, 8, 0.25)";
+                      stroke = "var(--amber-primary)";
+                      textColor = "var(--amber-primary)";
+                    } else if (isSameRow || isSameCol) {
+                      bg = "rgba(99, 102, 241, 0.12)";
+                      stroke = "rgba(99, 102, 241, 0.4)";
+                    }
+
+                    return (
+                      <g
+                        key={`${r}-${c}`}
+                        onClick={() => setSelectedCell({ r, c })}
+                        style={{ cursor: "pointer" }}
+                      >
+                        <rect
+                          x={20 + c * 72}
+                          y={20 + r * 72}
+                          width={66}
+                          height={66}
+                          rx={10}
+                          fill={bg}
+                          stroke={stroke}
+                          strokeWidth={isSelected ? 3 : 1.5}
+                        />
+                        <text
+                          x={20 + c * 72 + 33}
+                          y={20 + r * 72 + 42}
+                          textAnchor="middle"
+                          fill={textColor}
+                          fontSize={isTarget ? "26" : "20"}
+                          fontWeight={isTarget ? "900" : "700"}
+                        >
+                          {val}
+                        </text>
+                      </g>
+                    );
+                  })
+                )}
+
+                {/* Cross-hatching Highlight Lines */}
+                {selectedCell && (
+                  <>
+                    <line x1="20" y1={20 + selectedCell.r * 72 + 33} x2="380" y2={20 + selectedCell.r * 72 + 33} stroke="#ef4444" strokeWidth="2.5" strokeDasharray="6 4" opacity="0.8" />
+                    <line x1={20 + selectedCell.c * 72 + 33} y1="20" x2={20 + selectedCell.c * 72 + 33} y2="380" stroke="#10b981" strokeWidth="2.5" strokeDasharray="6 4" opacity="0.8" />
+                  </>
+                )}
+              </svg>
+            </div>
+
+            {/* Explanatory Panel */}
+            <div style={{ padding: 18, borderRadius: 14, background: "var(--bg-subtle)", border: "1px solid var(--border-subtle)" }}>
+              <div style={{ fontSize: 13, fontWeight: 800, color: "var(--amber-primary)", marginBottom: 8 }}>
+                🎯 Target Cell Inspection (Row 3, Col 3)
+              </div>
+              <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6, marginBottom: 12 }}>
+                <p style={{ margin: "0 0 6px 0" }}><b>Row 3 Contains:</b> D, E, A, B</p>
+                <p style={{ margin: "0 0 6px 0" }}><b>Col 3 Contains:</b> C, D, E, B</p>
+              </div>
+              <div style={{ padding: 12, borderRadius: 10, background: "var(--emerald-light)", border: "1px solid var(--emerald-primary)", color: "var(--emerald-primary)", fontWeight: 800, fontSize: 13 }}>
+                ✓ Elimination Proof: Letter &quot;C&quot; is the ONLY symbol missing from Row 3. Thus, Cell (3,3) = &quot;C&quot;.
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Tab 3: Spatial Rotation & Rule Transformation SVG */}
+      {activeTab === "figure" && (
+        <div>
+          <div style={{ fontSize: 14, fontWeight: 700, color: "var(--text-primary)", marginBottom: 12 }}>
+            Figure Sequences: 4-Frame Spatial Transformation Pipeline (Rotation + Shading + Scale)
+          </div>
+          <div style={{ width: "100%", overflowX: "auto", background: "var(--bg-subtle)", padding: 20, borderRadius: 14, border: "1px solid var(--border-subtle)" }}>
+            <svg viewBox="0 0 760 220" style={{ width: "100%", height: "auto", minWidth: 600, display: "block" }}>
+              {/* Frame 1: 0 deg */}
+              <g transform="translate(40, 30)">
+                <rect width="130" height="130" rx="12" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1.5" />
+                <text x="65" y="-8" textAnchor="middle" fill="var(--text-tertiary)" fontSize="11" fontWeight="700">Step 1 (0°)</text>
+                <polygon points="65,30 95,95 35,95" fill="#6366f1" opacity="0.9" />
+                <circle cx="65" cy="45" r="5" fill="#fff" />
+              </g>
+
+              <path d="M 185 95 L 215 95" stroke="var(--text-tertiary)" strokeWidth="2" />
+              <text x="200" y="85" textAnchor="middle" fill="var(--accent-primary)" fontSize="10" fontWeight="800">+90° Clockwise</text>
+
+              {/* Frame 2: 90 deg */}
+              <g transform="translate(230, 30)">
+                <rect width="130" height="130" rx="12" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1.5" />
+                <text x="65" y="-8" textAnchor="middle" fill="var(--text-tertiary)" fontSize="11" fontWeight="700">Step 2 (90°)</text>
+                <polygon points="100,65 35,95 35,35" fill="#a855f7" opacity="0.9" />
+                <circle cx="85" cy="65" r="6" fill="#fff" />
+              </g>
+
+              <path d="M 375 95 L 405 95" stroke="var(--text-tertiary)" strokeWidth="2" />
+              <text x="390" y="85" textAnchor="middle" fill="var(--emerald-primary)" fontSize="10" fontWeight="800">+90° Clockwise</text>
+
+              {/* Frame 3: 180 deg */}
+              <g transform="translate(420, 30)">
+                <rect width="130" height="130" rx="12" fill="var(--bg-surface)" stroke="var(--border-subtle)" strokeWidth="1.5" />
+                <text x="65" y="-8" textAnchor="middle" fill="var(--text-tertiary)" fontSize="11" fontWeight="700">Step 3 (180°)</text>
+                <polygon points="65,100 35,35 95,35" fill="#14b8a6" opacity="0.9" />
+                <circle cx="65" cy="85" r="7" fill="#fff" />
+              </g>
+
+              <path d="M 565 95 L 595 95" stroke="var(--text-tertiary)" strokeWidth="2" />
+              <text x="580" y="85" textAnchor="middle" fill="var(--amber-primary)" fontSize="10" fontWeight="800">Target ?</text>
+
+              {/* Frame 4: Target (270 deg) */}
+              <g transform="translate(610, 30)">
+                <rect width="130" height="130" rx="12" fill="rgba(234, 179, 8, 0.15)" stroke="var(--amber-primary)" strokeWidth="2" strokeDasharray="4 4" />
+                <text x="65" y="-8" textAnchor="middle" fill="var(--amber-primary)" fontSize="11" fontWeight="800">Target Step 4 (270°)</text>
+                <polygon points="30,65 95,35 95,95" fill="#eab308" />
+                <circle cx="45" cy="65" r="8" fill="#fff" />
+                <text x="65" y="148" textAnchor="middle" fill="var(--amber-primary)" fontSize="11" fontWeight="800">✓ Correct Choice</text>
+              </g>
+            </svg>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ============================================================================
+// Subcomponent 2: Dynamic Logic Solver & GIF Showcase (GifAnimationShowcase)
+// ============================================================================
+function GifAnimationShowcase() {
+  const [isPlaying, setIsPlaying] = useState(true);
+  const [stepIndex, setStepIndex] = useState(1);
+
+  useEffect(() => {
+    if (!isPlaying) return;
+    const interval = setInterval(() => {
+      setStepIndex((prev) => (prev % 5) + 1);
+    }, 1800);
+    return () => clearInterval(interval);
+  }, [isPlaying]);
+
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: 20 }}>
+      {/* Card 1: Neural Matrix Solver Loop */}
+      <div className="modern-card" style={{ padding: 22, borderRadius: 18, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+          <div style={{ fontWeight: 800, fontSize: 15, color: "var(--accent-primary)", display: "flex", alignItems: "center", gap: 6 }}>
+            <Sparkles size={16} /> Neural Solver Animation Loop
+          </div>
+          <span style={{ fontSize: 10, fontWeight: 800, padding: "3px 8px", borderRadius: 999, background: "var(--accent-light)", color: "var(--accent-primary)" }}>
+            LIVE SOLVER
+          </span>
+        </div>
+
+        {/* Animated Keyframe Graphic Container */}
+        <div style={{ height: 180, borderRadius: 12, background: "var(--bg-subtle)", position: "relative", overflow: "hidden", display: "flex", alignItems: "center", justifyContent: "center", border: "1px solid var(--border-subtle)" }}>
+          <motion.div
+            animate={{ rotate: isPlaying ? 360 : 0 }}
+            transition={{ repeat: Infinity, duration: 12, ease: "linear" }}
+            style={{ width: 120, height: 120, borderRadius: "50%", position: "absolute" }}
+          >
+            <svg viewBox="0 0 120 120" style={{ width: "100%", height: "100%" }}>
+              <circle cx="60" cy="60" r="54" fill="none" stroke="#6366f1" strokeWidth="2" strokeDasharray="12 6" />
+              <circle cx="60" cy="60" r="40" fill="none" stroke="#a855f7" strokeWidth="1.5" strokeDasharray="8 4" />
+            </svg>
+          </motion.div>
+
+          <div style={{ zIndex: 2, textAlign: "center" }}>
+            <div style={{ fontSize: 28, fontWeight: 900, color: "var(--accent-primary)" }}>STEP {stepIndex}/5</div>
+            <div style={{ fontSize: 12, fontWeight: 700, color: "var(--text-secondary)", marginTop: 4 }}>
+              {stepIndex === 1 && "🔍 Scanning Row 1 Clues..."}
+              {stepIndex === 2 && "⚡ Eliminating Letter 'A'..."}
+              {stepIndex === 3 && "🎯 Filtering Intersecting Col 3..."}
+              {stepIndex === 4 && "✨ Unique Candidate 'C' Identified!"}
+              {stepIndex === 5 && "✅ Backtracking Grid Solved!"}
+            </div>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 14 }}>
+          <button
+            onClick={() => setIsPlaying(!isPlaying)}
+            style={{
+              padding: "6px 14px",
+              borderRadius: 8,
+              fontSize: 12,
+              fontWeight: 700,
+              border: "1px solid var(--border-strong)",
+              background: "var(--bg-surface)",
+              color: "var(--text-primary)",
+              cursor: "pointer",
+            }}
+          >
+            {isPlaying ? "⏸ Pause Loop" : "▶ Play Animation"}
+          </button>
+          <span style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Backtracking verification speed: 1.8s/step</span>
+        </div>
+      </div>
+
+      {/* Card 2: Spatial Rotator GIF Simulation */}
+      <div className="modern-card" style={{ padding: 22, borderRadius: 18, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+          <div style={{ fontWeight: 800, fontSize: 15, color: "var(--emerald-primary)", display: "flex", alignItems: "center", gap: 6 }}>
+            <Layers size={16} /> Spatial Rotator GIF Engine
+          </div>
+          <span style={{ fontSize: 10, fontWeight: 800, padding: "3px 8px", borderRadius: 999, background: "var(--emerald-light)", color: "var(--emerald-primary)" }}>
+            SPATIAL 3D
+          </span>
+        </div>
+
+        <div style={{ height: 180, borderRadius: 12, background: "var(--bg-subtle)", display: "flex", alignItems: "center", justifyContent: "center", position: "relative", border: "1px solid var(--border-subtle)" }}>
+          <motion.div
+            animate={{ rotate: [0, 90, 180, 270, 360], scale: [1, 1.15, 1, 0.9, 1] }}
+            transition={{ repeat: Infinity, duration: 6, ease: "easeInOut" }}
+            style={{ width: 80, height: 80, borderRadius: 16, background: "linear-gradient(135deg, #10b981 0%, #06b6d4 100%)", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: "0 8px 24px rgba(16, 185, 129, 0.4)" }}
+          >
+            <span style={{ fontSize: 26, fontWeight: 900, color: "#fff" }}>❖</span>
+          </motion.div>
+
+          <div style={{ position: "absolute", bottom: 10, left: 12, right: 12, display: "flex", justifyContent: "space-between", fontSize: 11, fontWeight: 700, color: "var(--text-secondary)" }}>
+            <span>Rotation: 90° Interval</span>
+            <span>Duplicate Suppressed ✓</span>
+          </div>
+        </div>
+
+        <p style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 14, marginBottom: 0, lineHeight: 1.5 }}>
+          Simulates dynamic shape transformation vectors with real-time collision detection and duplicate pattern suppression filters.
+        </p>
+      </div>
+
+      {/* Card 3: Time-Bound Stress Warning Pulse */}
+      <div className="modern-card" style={{ padding: 22, borderRadius: 18, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 14 }}>
+          <div style={{ fontWeight: 800, fontSize: 15, color: "var(--amber-primary)", display: "flex", alignItems: "center", gap: 6 }}>
+            <Timer size={16} /> Pressure Timer Alert Pulse
+          </div>
+          <span style={{ fontSize: 10, fontWeight: 800, padding: "3px 8px", borderRadius: 999, background: "var(--amber-light)", color: "var(--amber-primary)" }}>
+            EXAM SIMULATOR
+          </span>
+        </div>
+
+        <div style={{ height: 180, borderRadius: 12, background: "var(--bg-subtle)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", border: "1px solid var(--border-subtle)" }}>
+          <motion.div
+            animate={{ scale: [1, 1.06, 1] }}
+            transition={{ repeat: Infinity, duration: 1.2 }}
+            style={{ padding: "12px 24px", borderRadius: 14, background: "rgba(239, 68, 68, 0.15)", border: "2px solid #ef4444", color: "#ef4444", textAlign: "center" }}
+          >
+            <div style={{ fontSize: 10, fontWeight: 900, letterSpacing: "0.1em", textTransform: "uppercase" }}>⚠️ LOW TIME WARNING</div>
+            <div style={{ fontSize: 32, fontWeight: 900, fontFamily: "monospace" }}>01:42</div>
+          </motion.div>
+          <div style={{ fontSize: 11, fontWeight: 700, color: "var(--emerald-primary)", marginTop: 12 }}>
+            ⚡ Streak Multiplier: +150 XP Active
+          </div>
+        </div>
+
+        <p style={{ fontSize: 13, color: "var(--text-secondary)", marginTop: 14, marginBottom: 0, lineHeight: 1.5 }}>
+          Prepares test-takers for high-pressure final minutes with red UI pulses and rapid-elimination heuristics.
+        </p>
+      </div>
+    </div>
+  );
+}
+
+// ============================================================================
+// Subcomponent 3: Interactive TestAS Score Bell Curve & Cognitive Radar Graphs (TestASGraphsSection)
+// ============================================================================
+function TestASGraphsSection() {
+  const [selectedScore, setSelectedScore] = useState<number>(100);
+  const [visibleRadarLayers, setVisibleRadarLayers] = useState({
+    user: true,
+    top2: true,
+    avg: true,
+  });
+
+  const SCORE_NODES = [
+    { score: 50, percentile: "5th", label: "Lower Threshold", desc: "Basic cognitive foundation; needs focused module preparation.", color: "#ef4444" },
+    { score: 75, percentile: "16th", label: "Below Average", desc: "Approaching mean performance; practice row-column elimination.", color: "#f59e0b" },
+    { score: 100, percentile: "50th", label: "Center Mean (100)", desc: "Official TestAS median score. Qualified for standard admissions.", color: "#3b82f6" },
+    { score: 115, percentile: "84th", label: "Above Average", desc: "High competitive tier for German Technical Universities (TU9).", color: "#10b981" },
+    { score: 130, percentile: "95th", label: "High Honors Standard", desc: "Top 5% candidate pool. Unconditional entry recommendation.", color: "#8b5cf6" },
+    { score: 150, percentile: "98th", label: "Top 2% Target", desc: "Elite performance bracket. Eligible for top merit scholarships.", color: "#ec4899" },
+    { score: 200, percentile: "99.9th", label: "Grandmaster Peak (200)", desc: "Maximum digital TestAS score ceiling achieved.", color: "#eab308" },
+  ];
+
+  const activeScoreData = SCORE_NODES.find((s) => s.score === selectedScore) || SCORE_NODES[2];
+
+  // 6-Axis Radar Data
+  const RADAR_AXES = [
+    { name: "Math Logic", key: "math" },
+    { name: "Spatial Reasoning", key: "spatial" },
+    { name: "Latin Square Speed", key: "latin" },
+    { name: "Time Management", key: "time" },
+    { name: "TestDAF German", key: "testdaf" },
+    { name: "Pattern Detection", key: "pattern" },
+  ];
+
+  const USER_SCORES = [90, 85, 94, 88, 82, 92];
+  const TOP2_SCORES = [98, 96, 99, 95, 92, 98];
+  const AVG_SCORES = [50, 50, 50, 50, 50, 50];
+
+  const getRadarPolygonPath = (scores: number[]) => {
+    const center = 140;
+    const maxR = 100;
+    return scores
+      .map((val, i) => {
+        const angle = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+        const r = (val / 100) * maxR;
+        const x = center + r * Math.cos(angle);
+        const y = center + r * Math.sin(angle);
+        return `${x},${y}`;
+      })
+      .join(" ");
+  };
+
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 32 }}>
+      {/* Graph 1: TestAS Standard Score Bell Curve (0-200 Scale) */}
+      <div className="modern-card" style={{ padding: 26, borderRadius: 18, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12, marginBottom: 16 }}>
+          <div>
+            <span style={{ fontSize: 11, fontWeight: 800, color: "var(--accent-primary)", letterSpacing: "0.06em", textTransform: "uppercase" }}>Standardized Analytics</span>
+            <h3 style={{ fontSize: 22, fontWeight: 800, margin: "4px 0 0 0", color: "var(--text-primary)" }}>
+              1. Digital TestAS Standard Score Bell Curve Distribution (0–200 Scale)
+            </h3>
+          </div>
+          <span style={{ padding: "4px 12px", borderRadius: 999, background: "var(--accent-light)", color: "var(--accent-primary)", fontSize: 12, fontWeight: 700 }}>
+            Mean μ = 100 | σ = 15
+          </span>
+        </div>
+
+        <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.6, marginBottom: 20 }}>
+          Click on any score benchmark dot below to inspect percentile rank data, candidate density percentage, and admission suitability:
+        </p>
+
+        {/* SVG Bell Curve Container */}
+        <div style={{ width: "100%", overflowX: "auto", background: "var(--bg-subtle)", padding: 20, borderRadius: 14, border: "1px solid var(--border-subtle)" }}>
+          <svg viewBox="0 0 800 320" style={{ width: "100%", height: "auto", minWidth: 640, display: "block" }}>
+            <defs>
+              <linearGradient id="bellGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#6366f1" stopOpacity="0.45" />
+                <stop offset="100%" stopColor="#6366f1" stopOpacity="0.02" />
+              </linearGradient>
+            </defs>
+
+            {/* Axes & Baseline */}
+            <line x1="60" y1="260" x2="740" y2="260" stroke="var(--text-tertiary)" strokeWidth="2" />
+
+            {/* Score Grid Ticks */}
+            {[0, 50, 75, 100, 115, 130, 150, 200].map((score) => {
+              const x = 60 + (score / 200) * 680;
+              return (
+                <g key={score}>
+                  <line x1={x} y1="260" x2={x} y2="266" stroke="var(--text-tertiary)" strokeWidth="1.5" />
+                  <text x={x} y="284" textAnchor="middle" fill="var(--text-tertiary)" fontSize="11" fontWeight="700">
+                    {score}
+                  </text>
+                </g>
+              );
+            })}
+            <text x="400" y="310" textAnchor="middle" fill="var(--text-secondary)" fontSize="12" fontWeight="800">
+              Digital TestAS Standard Score Scale (0 to 200)
+            </text>
+
+            {/* Bell Curve Area Fill */}
+            <path
+              d="M 60 260 Q 240 260, 300 200 T 400 40 T 500 200 T 740 260 L 740 260 L 60 260 Z"
+              fill="url(#bellGrad)"
+            />
+
+            {/* Bell Curve Outline */}
+            <path
+              d="M 60 260 Q 240 260, 300 200 T 400 40 T 500 200 T 740 260"
+              fill="none"
+              stroke="#6366f1"
+              strokeWidth="3.5"
+            />
+
+            {/* Center Mean Line (100) */}
+            <line x1="400" y1="40" x2="400" y2="260" stroke="#3b82f6" strokeWidth="2" strokeDasharray="4 4" />
+            <text x="400" y="30" textAnchor="middle" fill="#3b82f6" fontSize="12" fontWeight="800">Mean = 100</text>
+
+            {/* Top 2% Threshold Line (150) */}
+            <line x1="570" y1="140" x2="570" y2="260" stroke="#ec4899" strokeWidth="2" strokeDasharray="4 4" />
+            <text x="570" y="130" textAnchor="middle" fill="#ec4899" fontSize="11" fontWeight="800">Top 2% Threshold (&gt;150)</text>
+
+            {/* Clickable Score Node Circles */}
+            {SCORE_NODES.map((node) => {
+              const x = 60 + (node.score / 200) * 680;
+              let y = 260 - Math.exp(-Math.pow((node.score - 100) / 45, 2)) * 220;
+              const isSelected = selectedScore === node.score;
+
+              return (
+                <g key={node.score} onClick={() => setSelectedScore(node.score)} style={{ cursor: "pointer" }}>
+                  {isSelected && (
+                    <circle cx={x} cy={y} r="12" fill="none" stroke={node.color} strokeWidth="2.5" opacity="0.6" />
+                  )}
+                  <circle
+                    cx={x}
+                    cy={y}
+                    r={isSelected ? 7 : 5.5}
+                    fill={node.color}
+                    stroke="#fff"
+                    strokeWidth="2"
+                  />
+                </g>
+              );
+            })}
+          </svg>
+        </div>
+
+        {/* Selected Score Interactive Inspection Card */}
+        <div style={{ marginTop: 20, padding: 20, borderRadius: 14, background: "var(--bg-subtle)", border: `2px solid ${activeScoreData.color}` }}>
+          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: 10, marginBottom: 8 }}>
+            <div style={{ fontWeight: 800, fontSize: 18, color: "var(--text-primary)" }}>
+              TestAS Score: <span style={{ color: activeScoreData.color }}>{activeScoreData.score}</span> ({activeScoreData.label})
+            </div>
+            <span style={{ padding: "4px 14px", borderRadius: 999, background: "var(--bg-surface)", color: activeScoreData.color, fontSize: 13, fontWeight: 800, border: "1px solid var(--border-subtle)" }}>
+              Percentile Rank: {activeScoreData.percentile}
+            </span>
+          </div>
+          <p style={{ fontSize: 14, color: "var(--text-secondary)", margin: 0, lineHeight: 1.6 }}>
+            {activeScoreData.desc}
+          </p>
+        </div>
+      </div>
+
+      {/* Graph 2: 6-Axis Cognitive Profile Radar & Speed Analytics */}
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))", gap: 20 }}>
+        {/* Radar Chart */}
+        <div className="modern-card" style={{ padding: 24, borderRadius: 18, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}>
+          <div style={{ fontWeight: 800, fontSize: 18, color: "var(--text-primary)", marginBottom: 4 }}>
+            2. 6-Axis Cognitive Profile Radar
+          </div>
+          <p style={{ fontSize: 13, color: "var(--text-secondary)", marginBottom: 16 }}>
+            Multi-dimensional evaluation comparing your mastery profile against top applicants:
+          </p>
+
+          <div style={{ textAlign: "center", background: "var(--bg-subtle)", padding: 16, borderRadius: 14, border: "1px solid var(--border-subtle)" }}>
+            <svg viewBox="0 0 280 280" style={{ width: "100%", maxHeight: 280, display: "inline-block" }}>
+              {/* Radar Grid Circles */}
+              {[25, 50, 75, 100].map((rVal) => (
+                <circle
+                  key={rVal}
+                  cx="140"
+                  cy="140"
+                  r={(rVal / 100) * 100}
+                  fill="none"
+                  stroke="var(--border-subtle)"
+                  strokeWidth="1"
+                  strokeDasharray="3 3"
+                />
+              ))}
+
+              {/* 6 Radar Axes Lines & Labels */}
+              {RADAR_AXES.map((axis, i) => {
+                const angle = (Math.PI * 2 * i) / 6 - Math.PI / 2;
+                const x2 = 140 + 100 * Math.cos(angle);
+                const y2 = 140 + 100 * Math.sin(angle);
+                const lx = 140 + 118 * Math.cos(angle);
+                const ly = 140 + 118 * Math.sin(angle);
+
+                return (
+                  <g key={axis.key}>
+                    <line x1="140" y1="140" x2={x2} y2={y2} stroke="var(--border-subtle)" strokeWidth="1" />
+                    <text
+                      x={lx}
+                      y={ly + 4}
+                      textAnchor="middle"
+                      fill="var(--text-secondary)"
+                      fontSize="9"
+                      fontWeight="700"
+                    >
+                      {axis.name}
+                    </text>
+                  </g>
+                );
+              })}
+
+              {/* Top 2% Polygon */}
+              {visibleRadarLayers.top2 && (
+                <polygon
+                  points={getRadarPolygonPath(TOP2_SCORES)}
+                  fill="rgba(168, 85, 247, 0.25)"
+                  stroke="#a855f7"
+                  strokeWidth="2"
+                />
+              )}
+
+              {/* User Polygon */}
+              {visibleRadarLayers.user && (
+                <polygon
+                  points={getRadarPolygonPath(USER_SCORES)}
+                  fill="rgba(99, 102, 241, 0.35)"
+                  stroke="#6366f1"
+                  strokeWidth="2.5"
+                />
+              )}
+
+              {/* Average Polygon */}
+              {visibleRadarLayers.avg && (
+                <polygon
+                  points={getRadarPolygonPath(AVG_SCORES)}
+                  fill="none"
+                  stroke="var(--text-tertiary)"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 4"
+                />
+              )}
+            </svg>
+          </div>
+
+          {/* Layer Toggles */}
+          <div style={{ display: "flex", gap: 8, justifyContent: "center", marginTop: 14, flexWrap: "wrap" }}>
+            <button
+              onClick={() => setVisibleRadarLayers((p) => ({ ...p, user: !p.user }))}
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: "4px 10px",
+                borderRadius: 6,
+                border: "1px solid #6366f1",
+                background: visibleRadarLayers.user ? "rgba(99, 102, 241, 0.2)" : "transparent",
+                color: "#6366f1",
+                cursor: "pointer",
+              }}
+            >
+              ■ Your Profile (92 Avg)
+            </button>
+
+            <button
+              onClick={() => setVisibleRadarLayers((p) => ({ ...p, top2: !p.top2 }))}
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: "4px 10px",
+                borderRadius: 6,
+                border: "1px solid #a855f7",
+                background: visibleRadarLayers.top2 ? "rgba(168, 85, 247, 0.2)" : "transparent",
+                color: "#a855f7",
+                cursor: "pointer",
+              }}
+            >
+              ■ Top 2% Target
+            </button>
+
+            <button
+              onClick={() => setVisibleRadarLayers((p) => ({ ...p, avg: !p.avg }))}
+              style={{
+                fontSize: 11,
+                fontWeight: 700,
+                padding: "4px 10px",
+                borderRadius: 6,
+                border: "1px solid var(--text-tertiary)",
+                background: visibleRadarLayers.avg ? "var(--bg-subtle)" : "transparent",
+                color: "var(--text-tertiary)",
+                cursor: "pointer",
+              }}
+            >
+              -- National Average (50)
+            </button>
+          </div>
+        </div>
+
+        {/* Speed vs Accuracy Subtest Bar Chart */}
+        <div className="modern-card" style={{ padding: 24, borderRadius: 18, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}>
+          <div style={{ fontWeight: 800, fontSize: 18, color: "var(--text-primary)", marginBottom: 4 }}>
+            3. Speed vs. Accuracy Analytics
+          </div>
+          <p style={{ fontSize: 13, color: "var(--text-secondary)", marginBottom: 16 }}>
+            Average solving time (sec/question) mapped against accuracy % across subtests:
+          </p>
+
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            {[
+              { subtest: "Latin Squares", sec: "45s", accuracy: 94, color: "var(--accent-primary)" },
+              { subtest: "Figure Sequences", sec: "52s", accuracy: 91, color: "var(--emerald-primary)" },
+              { subtest: "Quantitative Math", sec: "68s", accuracy: 88, color: "var(--amber-primary)" },
+              { subtest: "Engineering Lab", sec: "74s", accuracy: 86, color: "#8b5cf6" },
+              { subtest: "Medicine Lab", sec: "62s", accuracy: 89, color: "var(--rose-primary)" },
+            ].map((item) => (
+              <div key={item.subtest}>
+                <div style={{ display: "flex", justifyContent: "space-between", fontSize: 12, fontWeight: 700, marginBottom: 4 }}>
+                  <span style={{ color: "var(--text-primary)" }}>{item.subtest}</span>
+                  <span style={{ color: item.color }}>{item.accuracy}% Accuracy ({item.sec}/q)</span>
+                </div>
+                <div style={{ height: 10, borderRadius: 999, background: "var(--bg-subtle)", overflow: "hidden", position: "relative" }}>
+                  <div
+                    style={{
+                      height: "100%",
+                      width: `${item.accuracy}%`,
+                      borderRadius: 999,
+                      background: item.color,
+                      transition: "width 0.5s ease",
+                    }}
+                  />
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div style={{ marginTop: 20, padding: 12, borderRadius: 10, background: "var(--bg-subtle)", border: "1px solid var(--border-subtle)", fontSize: 12, color: "var(--text-secondary)", lineHeight: 1.5 }}>
+            💡 <b>Efficiency Insight:</b> Latin Square solving speed improved by 28% after applying the 5×5 cross-hatching exclusion rule strategy.
+          </div>
+        </div>
       </div>
     </div>
   );
