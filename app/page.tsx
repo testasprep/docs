@@ -111,7 +111,7 @@ const GALLERY_IMAGES: ScreenshotItem[] = [
     src: "/images/latinsquare.png",
     caption: "Procedural logic matrix generator with backtracking verification, variable grid sizes (4x4 to 7x7), and dual practice/quiz modes.",
     badge: "Core Module",
-    url: "https://testasprep.netlify.app/core/latin-square",
+    url: "https://testasprep.netlify.app/latin-square",
   },
   {
     id: "figuresequences",
@@ -119,7 +119,7 @@ const GALLERY_IMAGES: ScreenshotItem[] = [
     src: "/images/figuresequences.png",
     caption: "Spatial reasoning laboratory with dynamic shape rotation, scaling, shading, mirroring, and duplicate-suppression filters.",
     badge: "Core Module",
-    url: "https://testasprep.netlify.app/core/figure-sequences",
+    url: "https://testasprep.netlify.app/figure-sequence",
   },
   {
     id: "math",
@@ -127,19 +127,59 @@ const GALLERY_IMAGES: ScreenshotItem[] = [
     src: "/images/math.png",
     caption: "Non-calculator math lab covering linear systems, quantitative relationships, and higher-order numeric sequence patterns.",
     badge: "Core Module",
-    url: "https://testasprep.netlify.app/core/quantitative",
+    url: "https://testasprep.netlify.app/math",
   },
   {
-    id: "everydaytask",
-    title: "30-Task Everyday Practice & Streak Engine",
-    src: "/images/everydaytask.png",
-    caption: "Balanced daily check delivering exactly 30 questions across math, figure sequences, and Latin squares with XP bonus rewards.",
-    badge: "Daily Routine",
-    url: "https://testasprep.netlify.app/daily-task",
+    id: "engineering",
+    title: "Engineering Stream Module & Interactive Schematics",
+    src: "/images/engineering.png",
+    caption: "Technical statics, thermodynamics, electrical circuit loops, material science, and interactive engineering case study schematics.",
+    badge: "Engineering Core",
+    url: "https://testasprep.netlify.app/engineering",
+  },
+  {
+    id: "medicine",
+    title: "Medicine & Life Sciences Module",
+    src: "/images/medicine.png",
+    caption: "Human anatomy, cardiovascular mechanics, biochemistry pathways, SA node rhythm simulator, and oxygen dissociation curves.",
+    badge: "Medicine Core",
+    url: "https://testasprep.netlify.app/medicine",
+  },
+  {
+    id: "economics",
+    title: "Economics & Business Administration Module",
+    src: "/images/economics.png",
+    caption: "Supply-demand elasticity analysis, market equilibrium, micro/macro economic process flowcharts, and financial decision trees.",
+    badge: "Economics Core",
+    url: "https://testasprep.netlify.app/economics",
+  },
+  {
+    id: "humanities",
+    title: "Humanities, Cultural & Social Sciences Module",
+    src: "/images/humanities.png",
+    caption: "Text passage comprehension, historical source analysis, linguistic logic deduction, and philosophy/sociology case studies.",
+    badge: "Humanities Core",
+    url: "https://testasprep.netlify.app/humanities",
+  },
+  {
+    id: "german",
+    title: "German Language Mastery & TestAS German Prep",
+    src: "/images/german.png",
+    caption: "German academic vocabulary drills, grammar comprehension, audio pronunciation cues, and TestAS German subtest practice.",
+    badge: "Language Core",
+    url: "https://testasprep.netlify.app/german-mastery",
+  },
+  {
+    id: "exam",
+    title: "Full-Length Time-Bound TestAS Exam Simulator",
+    src: "/images/exam.png",
+    caption: "Official exam timing constraints (25 min Core / 90 min Subject), flashing low-time warning state, and speed-per-question analytics.",
+    badge: "Exam Simulator",
+    url: "https://testasprep.netlify.app/exam",
   },
   {
     id: "dashboard",
-    title: "Analytics Dashboard & Cognitive Radar",
+    title: "Analytics Dashboard & 6-Axis Cognitive Radar",
     src: "/images/dashboard.png",
     caption: "Real-time user stats, XP level ranking (Novice to Grandmaster), daily streak tracking, and 6-axis cognitive profile radar.",
     badge: "Analytics Hub",
@@ -162,7 +202,7 @@ export default function DocsPage() {
   const [searchQuery, setSearchQuery] = useState("");
   const [activeSection, setActiveSection] = useState("overview");
   const [lightboxImage, setLightboxImage] = useState<ScreenshotItem | null>(null);
-  const [subjectTab, setSubjectTab] = useState<"engineering" | "medicine">("engineering");
+  const [subjectTab, setSubjectTab] = useState<"humanities" | "economics" | "engineering" | "medicine" | "math_nat">("humanities");
   const [copiedLink, setCopiedLink] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -202,6 +242,7 @@ export default function DocsPage() {
         "exam-simulator",
         "ai-tutor",
         "study-library",
+        "application-grade-tools",
         "global-settings",
         "platform-benefits",
         "accounts-pricing",
@@ -309,6 +350,7 @@ export default function DocsPage() {
         icon: Cpu,
         badge: "Engineering & Med",
         summary: "Dedicated lab environments for Engineering and Medicine streams with dynamic case studies.",
+        image: GALLERY_IMAGES[5],
       },
       {
         id: "testdaf-module",
@@ -317,6 +359,7 @@ export default function DocsPage() {
         icon: Languages,
         badge: "Guide & Books",
         summary: "Comprehensive TestDAF exam format guide, TDN target strategies, recommended textbooks, and curated official resources.",
+        image: GALLERY_IMAGES[9],
       },
       {
         id: "everyday-task",
@@ -325,7 +368,6 @@ export default function DocsPage() {
         icon: Flame,
         badge: "Habit Engine",
         summary: "Exactly 30 daily cognitive tasks across math, figures, and Latin squares with XP bonus incentives.",
-        image: GALLERY_IMAGES[5],
       },
       {
         id: "user-history",
@@ -342,7 +384,7 @@ export default function DocsPage() {
         icon: BarChart3,
         badge: "Progress",
         summary: "Real-time accuracy tracking, XP levels (Novice to Grandmaster), and 6-dimensional cognitive profile radar.",
-        image: GALLERY_IMAGES[6],
+        image: GALLERY_IMAGES[11],
       },
       {
         id: "analytics-graphs",
@@ -359,6 +401,7 @@ export default function DocsPage() {
         icon: Timer,
         badge: "Exam Replica",
         summary: "High-pressure timed testing environment with low-time warning system and post-exam diagnostics.",
+        image: GALLERY_IMAGES[10],
       },
       {
         id: "ai-tutor",
@@ -376,6 +419,14 @@ export default function DocsPage() {
         icon: Library,
         badge: "Resources",
         summary: "Encrypted streaming document reader with mobile panning, keyword search, and favorite bookmarks.",
+      },
+      {
+        id: "application-grade-tools",
+        title: "German Application Hub & Grade Converter Tools",
+        shortTitle: "App Hub & Tools",
+        icon: Wrench,
+        badge: "German Tools",
+        summary: "Bavarian formula grade converter (1.0-4.0), German university application hub, and TestDaF score calculator.",
       },
       {
         id: "global-settings",
@@ -484,18 +535,24 @@ export default function DocsPage() {
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
           <div
             style={{
-              width: 42,
-              height: 42,
+              width: 44,
+              height: 44,
               borderRadius: 12,
-              background: "linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #14b8a6 100%)",
+              overflow: "hidden",
+              background: "var(--bg-surface)",
+              border: "1px solid var(--border-subtle)",
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              color: "#fff",
-              boxShadow: "0 4px 16px rgba(99, 102, 241, 0.4)",
+              boxShadow: "0 4px 16px rgba(99, 102, 241, 0.25)",
+              padding: 2,
             }}
           >
-            <GraduationCap size={24} />
+            <img
+              src="/logo.png"
+              alt="TestAS Mastery Logo"
+              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+            />
           </div>
           <div>
             <div style={{ fontWeight: 800, fontSize: 18, letterSpacing: "-0.01em", color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 8 }}>
@@ -1344,25 +1401,63 @@ export default function DocsPage() {
               </div>
             </div>
 
-            {/* Interactive Tab Switcher for Engineering & Medicine */}
-            <div style={{ display: "flex", gap: 12, marginBottom: 20 }}>
+            {/* Interactive Tab Switcher for All 5 Subject Modules */}
+            <div style={{ display: "flex", gap: 10, marginBottom: 20, flexWrap: "wrap" }}>
+              <button
+                onClick={() => setSubjectTab("humanities")}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "10px 16px",
+                  borderRadius: 10,
+                  border: subjectTab === "humanities" ? "2px solid #a855f7" : "1px solid var(--border-subtle)",
+                  background: subjectTab === "humanities" ? "rgba(168, 85, 247, 0.15)" : "var(--bg-surface)",
+                  color: subjectTab === "humanities" ? "#a855f7" : "var(--text-secondary)",
+                  fontWeight: 700,
+                  fontSize: 13,
+                  cursor: "pointer",
+                }}
+              >
+                🏛️ Humanities & Social Sciences
+              </button>
+
+              <button
+                onClick={() => setSubjectTab("economics")}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "10px 16px",
+                  borderRadius: 10,
+                  border: subjectTab === "economics" ? "2px solid #f59e0b" : "1px solid var(--border-subtle)",
+                  background: subjectTab === "economics" ? "rgba(245, 158, 11, 0.15)" : "var(--bg-surface)",
+                  color: subjectTab === "economics" ? "#f59e0b" : "var(--text-secondary)",
+                  fontWeight: 700,
+                  fontSize: 13,
+                  cursor: "pointer",
+                }}
+              >
+                📊 Economics & Business Studies
+              </button>
+
               <button
                 onClick={() => setSubjectTab("engineering")}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 8,
-                  padding: "10px 18px",
+                  padding: "10px 16px",
                   borderRadius: 10,
                   border: subjectTab === "engineering" ? "2px solid var(--accent-primary)" : "1px solid var(--border-subtle)",
                   background: subjectTab === "engineering" ? "var(--accent-light)" : "var(--bg-surface)",
                   color: subjectTab === "engineering" ? "var(--accent-primary)" : "var(--text-secondary)",
                   fontWeight: 700,
-                  fontSize: 14,
+                  fontSize: 13,
                   cursor: "pointer",
                 }}
               >
-                <Wrench size={16} /> 🛠️ The Engineering Lab
+                <Wrench size={15} /> 🛠️ Engineering Stream
               </button>
 
               <button
@@ -1371,19 +1466,102 @@ export default function DocsPage() {
                   display: "inline-flex",
                   alignItems: "center",
                   gap: 8,
-                  padding: "10px 18px",
+                  padding: "10px 16px",
                   borderRadius: 10,
                   border: subjectTab === "medicine" ? "2px solid var(--emerald-primary)" : "1px solid var(--border-subtle)",
                   background: subjectTab === "medicine" ? "var(--emerald-light)" : "var(--bg-surface)",
                   color: subjectTab === "medicine" ? "var(--emerald-primary)" : "var(--text-secondary)",
                   fontWeight: 700,
-                  fontSize: 14,
+                  fontSize: 13,
                   cursor: "pointer",
                 }}
               >
-                <Stethoscope size={16} /> 🧪 The Medicine Lab
+                <Stethoscope size={15} /> 🧪 Medicine & Life Sciences
+              </button>
+
+              <button
+                onClick={() => setSubjectTab("math_nat")}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "10px 16px",
+                  borderRadius: 10,
+                  border: subjectTab === "math_nat" ? "2px solid #06b6d4" : "1px solid var(--border-subtle)",
+                  background: subjectTab === "math_nat" ? "rgba(6, 182, 212, 0.15)" : "var(--bg-surface)",
+                  color: subjectTab === "math_nat" ? "#06b6d4" : "var(--text-secondary)",
+                  fontWeight: 700,
+                  fontSize: 13,
+                  cursor: "pointer",
+                }}
+              >
+                📐 Math, CS & Natural Sciences
               </button>
             </div>
+
+            {/* Humanities Tab Panel */}
+            {subjectTab === "humanities" && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="modern-card"
+                style={{ padding: 24, borderRadius: 18, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}
+              >
+                <h3 style={{ fontSize: 20, fontWeight: 800, margin: "0 0 12px 0", color: "var(--text-primary)" }}>
+                  🏛️ Humanities & Social Sciences Stream
+                </h3>
+                <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 16 }}>
+                  Covers official TestAS Humanities & Cultural Subtests with 200 comprehensive Case Study Passages and 1,100+ MCQs across 10 core domains:
+                </p>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
+                  {[
+                    { title: "Philosophy & Epistemology", text: "Kant's Categorical Imperative, Descartes' Skepticism, Kuhn's Paradigm Shifts." },
+                    { title: "Sociology & Social Structure", text: "Pierre Bourdieu's Forms of Capital, Max Weber's Bureaucracy, Baudrillard's Simulacra." },
+                    { title: "History & Historiography", text: "Primary vs secondary source methodology, Industrial Revolution, Microhistory." },
+                    { title: "Linguistics & Semiotics", text: "Ferdinand de Saussure's Signifier/Signified, Peirce's Triad, Chomsky's Universal Grammar." },
+                    { title: "Political Science & Governance", text: "Hobbes vs Rousseau, Democratic Backsliding, Nuclear Deterrence." },
+                    { title: "Ethics & Moral Philosophy", text: "Trolley Problem Dilemmas, Bioethics, Intergenerational Climate Justice." },
+                    { title: "Cognitive & Social Psychology", text: "Gestalt Principles of Perception, Asch Conformity Experiments, Bystander Effect." },
+                    { title: "Art History & Hermeneutics", text: "Panofsky's Iconography, Postmodern Architecture, Performance & Digital NFT Art." },
+                  ].map((item) => (
+                    <div key={item.title} style={{ padding: 14, borderRadius: 10, background: "var(--bg-subtle)", border: "1px solid var(--border-subtle)" }}>
+                      <div style={{ fontWeight: 700, fontSize: 14, color: "#a855f7", marginBottom: 4 }}>{item.title}</div>
+                      <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.5 }}>{item.text}</div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            {/* Economics Tab Panel */}
+            {subjectTab === "economics" && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="modern-card"
+                style={{ padding: 24, borderRadius: 18, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}
+              >
+                <h3 style={{ fontSize: 20, fontWeight: 800, margin: "0 0 12px 0", color: "var(--text-primary)" }}>
+                  📊 Economics & Business Studies Stream
+                </h3>
+                <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 16 }}>
+                  Simulates official TestAS Economics Subtests (Analyzing Economic Relations & Analyzing Processes):
+                </p>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
+                  {[
+                    { title: "Analyzing Economic Relations", text: "Interpreting supply-demand curves, price elasticity graphs, and market equilibrium." },
+                    { title: "Analyzing Processes", text: "Flowcharts, business process diagrams, queueing models, and decision trees." },
+                    { title: "Macroeconomic Systems", text: "GDP growth curves, inflation rate dynamics, monetary policy impact models." },
+                    { title: "Microeconomic Decisions", text: "Utility maximization curves, marginal cost analysis, consumer surplus calculations." },
+                  ].map((item) => (
+                    <div key={item.title} style={{ padding: 14, borderRadius: 10, background: "var(--bg-subtle)", border: "1px solid var(--border-subtle)" }}>
+                      <div style={{ fontWeight: 700, fontSize: 14, color: "#f59e0b", marginBottom: 4 }}>{item.title}</div>
+                      <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.5 }}>{item.text}</div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
 
             {/* Engineering Tab Panel */}
             {subjectTab === "engineering" && (
@@ -1441,6 +1619,36 @@ export default function DocsPage() {
                   ].map((item) => (
                     <div key={item.title} style={{ padding: 14, borderRadius: 10, background: "var(--bg-subtle)", border: "1px solid var(--border-subtle)" }}>
                       <div style={{ fontWeight: 700, fontSize: 14, color: "var(--emerald-primary)", marginBottom: 4 }}>{item.title}</div>
+                      <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.5 }}>{item.text}</div>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+
+            {/* Math / CS & Natural Sciences Tab Panel */}
+            {subjectTab === "math_nat" && (
+              <motion.div
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="modern-card"
+                style={{ padding: 24, borderRadius: 18, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}
+              >
+                <h3 style={{ fontSize: 20, fontWeight: 800, margin: "0 0 12px 0", color: "var(--text-primary)" }}>
+                  📐 Mathematics, Computer Science & Natural Sciences Stream
+                </h3>
+                <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 16 }}>
+                  Covers formal mathematical reasoning, algorithmic logic, and natural science problem solving:
+                </p>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))", gap: 14 }}>
+                  {[
+                    { title: "Formal Mathematics", text: "Linear algebra, matrix operations, calculus limits, probability distributions." },
+                    { title: "Algorithmic Logic & CS", text: "Flowchart execution, binary search trees, boolean logic gates, algorithmic complexity." },
+                    { title: "Physics Problems", text: "Kinematics, Newton's laws, optics, electromagnetic wave equations." },
+                    { title: "Chemistry Reasoning", text: "Stoichiometry, chemical equilibrium, acid-base titration, organic structures." },
+                  ].map((item) => (
+                    <div key={item.title} style={{ padding: 14, borderRadius: 10, background: "var(--bg-subtle)", border: "1px solid var(--border-subtle)" }}>
+                      <div style={{ fontWeight: 700, fontSize: 14, color: "#06b6d4", marginBottom: 4 }}>{item.title}</div>
                       <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.5 }}>{item.text}</div>
                     </div>
                   ))}
@@ -1510,6 +1718,13 @@ export default function DocsPage() {
                   Direct links to g.a.s.t. official sample tests, registration deadlines, exam center locators, and authentic preparation resources.
                 </p>
               </div>
+            </div>
+
+            <div style={{ marginTop: 24 }}>
+              <ScreenshotWindow
+                item={GALLERY_IMAGES[9]}
+                onZoom={() => setLightboxImage(GALLERY_IMAGES[9])}
+              />
             </div>
           </section>
 
@@ -1609,8 +1824,8 @@ export default function DocsPage() {
             </ul>
 
             <ScreenshotWindow
-              item={GALLERY_IMAGES[6]}
-              onZoom={() => setLightboxImage(GALLERY_IMAGES[6])}
+              item={GALLERY_IMAGES[11]}
+              onZoom={() => setLightboxImage(GALLERY_IMAGES[11])}
             />
           </section>
 
@@ -1668,6 +1883,13 @@ export default function DocsPage() {
                   Full review showing correct/incorrect choices, speed-per-question metrics, skipped question log, and score percentiles.
                 </div>
               </div>
+            </div>
+
+            <div style={{ marginTop: 24 }}>
+              <ScreenshotWindow
+                item={GALLERY_IMAGES[10]}
+                onZoom={() => setLightboxImage(GALLERY_IMAGES[10])}
+              />
             </div>
           </section>
 
@@ -1744,6 +1966,46 @@ export default function DocsPage() {
               <div className="modern-card" style={{ padding: 18, borderRadius: 14, background: "var(--bg-surface)", border: "1px solid var(--border-subtle)" }}>
                 <div style={{ fontWeight: 800, fontSize: 14, color: "var(--text-primary)", marginBottom: 4 }}>In-Document Search</div>
                 <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.5 }}>Debounced search engine highlights keywords instantly across pages.</div>
+              </div>
+            </div>
+          </section>
+
+          {/* Section 12B: German Application Hub & Grade Converter Tools [NEW] */}
+          <section id="application-grade-tools" style={{ scrollMarginTop: 100, marginBottom: 56 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16 }}>
+              <Wrench size={24} style={{ color: "var(--accent-primary)" }} />
+              <h2 style={{ fontSize: 28, fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
+                12B. German Application Hub & Grade Converter Tools
+              </h2>
+            </div>
+
+            <p style={{ fontSize: 16, lineHeight: 1.8, color: "var(--text-secondary)", marginBottom: 20 }}>
+              TestAS Mastery equips candidates with essential German university application utilities integrated directly into the portal:
+            </p>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 18 }}>
+              <div className="modern-card" style={{ padding: 22, borderRadius: 16, background: "var(--bg-surface)", border: "1px solid var(--border-subtle)" }}>
+                <div style={{ fontWeight: 800, fontSize: 16, color: "var(--accent-primary)", marginBottom: 6 }}>📐 Bavarian Formula Grade Converter</div>
+                <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6 }}>
+                  Converts international high school or bachelor GPAs into official German university grades (scale 1.0 to 4.0) using the exact Bavarian Formula: <br />
+                  <code style={{ fontSize: 11, background: "var(--bg-subtle)", padding: "2px 6px", borderRadius: 4, display: "inline-block", marginTop: 4 }}>
+                    German Grade = 1 + 3 * (Nmax - Nd) / (Nmax - Nmin)
+                  </code>
+                </div>
+              </div>
+
+              <div className="modern-card" style={{ padding: 22, borderRadius: 16, background: "var(--bg-surface)", border: "1px solid var(--border-subtle)" }}>
+                <div style={{ fontWeight: 800, fontSize: 16, color: "var(--emerald-primary)", marginBottom: 6 }}>🏛️ German University Application Hub</div>
+                <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6 }}>
+                  Interactive checklist, deadline tracking, uni-assist documentation guide, language requirement filters (English vs German degree tracks), and university finder.
+                </div>
+              </div>
+
+              <div className="modern-card" style={{ padding: 22, borderRadius: 16, background: "var(--bg-surface)", border: "1px solid var(--border-subtle)" }}>
+                <div style={{ fontWeight: 800, fontSize: 16, color: "#8b5cf6", marginBottom: 6 }}>📊 TestDaF Score Calculator & TDN Guide</div>
+                <div style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6 }}>
+                  Calculates target TDN scores (TDN 3, 4, 5) across Reading, Listening, Writing, and Speaking to verify eligibility for German university admission streams.
+                </div>
               </div>
             </div>
           </section>
