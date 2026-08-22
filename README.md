@@ -99,6 +99,7 @@ Tailored preparation modules matching the official TestAS subject streams. These
 
 | Screenshot | Subtest / Feature | Description |
 | :--- | :--- | :--- |
+| ![TestAS Mastery Logo](public/logo.png) | **Brand Logo** | Official TestAS Mastery animated brand logo and identity badge. |
 | ![Hero Banner](public/images/testas_hero_banner.jpg) | **Academic Logic Portal** | 3D portal overview of Latin squares, figure sequences, and math reasoning. |
 | ![AI Tutor Showcase](public/images/ai_tutor_showcase.jpg) | **AI Tutor & Radar** | Enterprise AI tutor interface and 6-axis cognitive profile radar. |
 | ![Latin Square](public/images/latinsquare.png) | **Latin Square Solver** | Procedural symbol matrix generator with backtracking verification (4x4 to 7x7). |
@@ -111,6 +112,11 @@ Tailored preparation modules matching the official TestAS subject streams. These
 | ![German Prep](public/images/german.png) | **German Mastery** | German academic vocabulary, grammar drills, and TestAS German prep. |
 | ![Exam Simulator](public/images/exam.png) | **Exam Simulator** | Authentic timed exam conditions, low-time warning, and speed metrics. |
 | ![Dashboard Analytics](public/images/dashboard.png) | **Dashboard Analytics** | Level XP ranking, streak tracking, and 6-axis cognitive profile radar. |
+| ![About Us Banner](public/images/about-us-banner.png) | **Platform Mission** | Official platform mission overview, academic standards, and candidate guide. |
+| ![Contact Us Banner](public/images/contact-us-banner.png) | **Support & Community** | Global candidate support channels, consultation portal, and Telegram hub. |
+| ![Disclaimer Banner](public/images/disclaimer-banner.png) | **Legal Disclaimer** | Official platform legal notice confirming independent preparation status. |
+| ![Privacy Policy Banner](public/images/privacy-policy-banner.png) | **Privacy & Security** | Comprehensive breakdown of 256-bit encryption standards and data security. |
+| ![Terms of Use Banner](public/images/terms-of-use-banner.png) | **Terms of Service** | Platform service agreement, candidate usage guidelines, and access terms. |
 
 ---
 

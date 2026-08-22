@@ -258,3 +258,39 @@ code, kbd, pre {
 .zoomable-img:hover {
   transform: scale(1.015);
 }
+
+/* Animated Brand Logo Keyframes & Classes */
+@keyframes logoPulseGlow {
+  0%, 100% {
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.45), 0 0 30px rgba(168, 85, 247, 0.25);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 28px rgba(99, 102, 241, 0.75), 0 0 55px rgba(20, 184, 166, 0.45);
+    transform: scale(1.04);
+  }
+}
+
+.animated-logo-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  padding: 3px;
+  background: linear-gradient(135deg, #6366f1 0%, #a855f7 50%, #14b8a6 100%);
+  animation: logoPulseGlow 4s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+}
+
+.animated-logo-wrapper:hover {
+  transform: scale(1.08) rotate(1deg);
+}
+
+.animated-logo-img {
+  display: block;
+  object-fit: contain;
+  border-radius: 11px;
+  background: var(--bg-surface);
+}
