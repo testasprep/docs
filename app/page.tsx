@@ -3083,7 +3083,7 @@ export default function DocsPage() {
         style={{ width: size, height: size }}
       >
         <img
-          src="/logo.webp"
+          src="/logo.png"
           alt="TestAS Mastery Official Brand Logo"
           className="animated-logo-img"
           style={{ width: "100%", height: "100%", padding: size > 60 ? 5 : 2 }}
