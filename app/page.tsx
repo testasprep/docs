@@ -62,7 +62,14 @@ import {
   Star,
   ShieldCheck,
   Lightbulb,
-  Gift
+  Gift,
+  Menu,
+  Database,
+  Code2,
+  Server,
+  Calculator,
+  Dna,
+  ChevronDown,
 } from "lucide-react";
 
 const CONFIG = {
@@ -245,6 +252,8 @@ export default function DocsPage() {
   const [subjectTab, setSubjectTab] = useState<"humanities" | "economics" | "engineering" | "medicine" | "math_nat">("humanities");
   const [copiedLink, setCopiedLink] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [mobileTocOpen, setMobileTocOpen] = useState(false);
+  const [openFaq, setOpenFaq] = useState<number | null>(0);
 
   // Initialize theme
   useEffect(() => {
@@ -290,6 +299,10 @@ export default function DocsPage() {
         "gallery",
         "legal-privacy",
         "walkthrough-links",
+        "official-blueprint",
+        "life-sciences-min",
+        "saas-architecture",
+        "faq-reference",
       ];
 
       for (let i = sectionIds.length - 1; i >= 0; i--) {
@@ -524,6 +537,38 @@ export default function DocsPage() {
         badge: "Links",
         summary: "Official links, Netlify live app, Telegram channel, docs portal, GitHub repository, and video tutorial.",
       },
+      {
+        id: "official-blueprint",
+        title: "Official Digital TestAS Blueprint & Scoring",
+        shortTitle: "Exam Blueprint",
+        icon: Calculator,
+        badge: "2026 Spec",
+        summary: "Official 3.5-hour Digital TestAS structure, 0–200 vs 70–130 score conversion formula, and Gaussian percentile rank.",
+      },
+      {
+        id: "life-sciences-min",
+        title: "All 6 Subject Modules & 32-Book AES Library",
+        shortTitle: "6 Modules & Library",
+        icon: Dna,
+        badge: "Full Syllabus",
+        summary: "Complete topic breakdown for Life Sciences, MIN, Engineering, Medicine, Economics, Humanities, and 32 encrypted books.",
+      },
+      {
+        id: "saas-architecture",
+        title: "SaaS Architecture, Security & API Reference",
+        shortTitle: "Architecture & API",
+        icon: Server,
+        badge: "Engineering",
+        summary: "React 19 + Vite 8 frontend, PostgreSQL 9-table schema, Razorpay geo-pricing, Brevo OTP, and NVIDIA NIM/OpenRouter AI.",
+      },
+      {
+        id: "faq-reference",
+        title: "Comprehensive Candidate & Technical FAQ",
+        shortTitle: "FAQ Reference",
+        icon: HelpCircle,
+        badge: "Q&A",
+        summary: "Answers on Digital vs Paper TestAS, Bavarian Formula, APS/Uni-Assist VPD, trial limits, and AI Tutor access.",
+      },
     ],
     []
   );
@@ -557,36 +602,30 @@ export default function DocsPage() {
       />
 
       {/* Top Navbar Header */}
-      <header
-        className="glass-panel"
-        style={{
-          position: "sticky",
-          top: 0,
-          zIndex: 50,
-          borderBottom: "1px solid var(--border-subtle)",
-          padding: "12px 24px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: 16,
-          flexWrap: "wrap",
-        }}
-      >
+      <header className="glass-panel docs-header">
         <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <AnimatedLogo size={44} />
+          <button
+            type="button"
+            className="mobile-toc-btn"
+            onClick={() => setMobileTocOpen(true)}
+            aria-label="Open documentation navigation"
+          >
+            <Menu size={16} /> Index
+          </button>
+          <AnimatedLogo size={42} />
           <div>
-            <div style={{ fontWeight: 800, fontSize: 18, letterSpacing: "-0.01em", color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 8 }}>
+            <div style={{ fontWeight: 800, fontSize: 17, letterSpacing: "-0.01em", color: "var(--text-primary)", display: "flex", alignItems: "center", gap: 8 }}>
               TestAS Mastery
               <span className="glow-pulse-badge" style={{ fontSize: 10, fontWeight: 800, padding: "3px 8px", borderRadius: 999, background: "linear-gradient(135deg, rgba(99, 102, 241, 0.25) 0%, rgba(168, 85, 247, 0.25) 100%)", color: "var(--accent-primary)", border: "1px solid var(--accent-border)" }}>
                 DOCS 2026
               </span>
             </div>
-            <div style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Official Preparation Guide & Feature Reference</div>
+            <div className="hide-on-mobile" style={{ fontSize: 11, color: "var(--text-tertiary)" }}>Official Preparation Guide & SaaS Reference</div>
           </div>
         </div>
 
         {/* Global Search Bar */}
-        <div style={{ flex: "1 1 320px", maxWidth: 440, position: "relative", display: "flex", alignItems: "center" }}>
+        <div className="docs-search-wrap">
           <Search size={15} style={{ position: "absolute", left: 12, color: "var(--text-tertiary)" }} />
           <input
             type="text"
@@ -626,14 +665,14 @@ export default function DocsPage() {
         </div>
 
         {/* Quick Nav Links & Actions */}
-        <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+        <div className="docs-nav-actions">
           {/* Telegram Channel Pill */}
           <a
             href={CONFIG.telegramUrl}
             target="_blank"
             rel="noopener noreferrer"
             title="Join Official Telegram Channel"
-            className="btn-glow-telegram"
+            className="btn-glow-telegram hide-on-mobile"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -652,6 +691,7 @@ export default function DocsPage() {
             href={CONFIG.privacyUrl}
             target="_blank"
             rel="noopener noreferrer"
+            className="hide-on-mobile"
             style={{
               fontSize: 12,
               fontWeight: 600,
@@ -667,6 +707,7 @@ export default function DocsPage() {
             href={CONFIG.termsUrl}
             target="_blank"
             rel="noopener noreferrer"
+            className="hide-on-mobile"
             style={{
               fontSize: 12,
               fontWeight: 600,
@@ -682,6 +723,7 @@ export default function DocsPage() {
             href={CONFIG.loginUrl}
             target="_blank"
             rel="noopener noreferrer"
+            className="hide-on-mobile"
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -760,11 +802,83 @@ export default function DocsPage() {
         </div>
       </header>
 
+      {/* Mobile Slide-Over TOC Drawer */}
+      <AnimatePresence>
+        {mobileTocOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="mobile-drawer-backdrop"
+            onClick={() => setMobileTocOpen(false)}
+          >
+            <motion.div
+              initial={{ x: -300 }}
+              animate={{ x: 0 }}
+              exit={{ x: -300 }}
+              transition={{ type: "spring", damping: 28, stiffness: 280 }}
+              className="mobile-drawer-panel"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
+                <span style={{ fontSize: 12, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--text-tertiary)" }}>
+                  Documentation Index
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setMobileTocOpen(false)}
+                  aria-label="Close navigation"
+                  style={{ background: "none", border: "none", color: "var(--text-secondary)", cursor: "pointer", padding: 4 }}
+                >
+                  <X size={18} />
+                </button>
+              </div>
+              <nav style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+                {filteredSections.map((sec) => {
+                  const IconComp = sec.icon;
+                  const isActive = activeSection === sec.id;
+                  return (
+                    <a
+                      key={`mob-${sec.id}`}
+                      href={`#${sec.id}`}
+                      onClick={() => setMobileTocOpen(false)}
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 10,
+                        padding: "9px 10px",
+                        borderRadius: 8,
+                        fontSize: 13,
+                        fontWeight: isActive ? 700 : 500,
+                        color: isActive ? "var(--accent-primary)" : "var(--text-secondary)",
+                        background: isActive ? "var(--accent-light)" : "transparent",
+                        borderLeft: isActive ? "3px solid var(--accent-primary)" : "3px solid transparent",
+                      }}
+                    >
+                      <IconComp size={14} style={{ color: isActive ? "var(--accent-primary)" : "var(--text-tertiary)", flexShrink: 0 }} />
+                      <span style={{ flex: 1 }}>{sec.shortTitle}</span>
+                    </a>
+                  );
+                })}
+              </nav>
+              <div style={{ marginTop: 20, paddingTop: 16, borderTop: "1px solid var(--border-subtle)", display: "flex", flexDirection: "column", gap: 8 }}>
+                <a href={CONFIG.telegramUrl} target="_blank" rel="noopener noreferrer" className="btn-glow-telegram" style={{ display: "block", textAlign: "center", padding: "9px 12px", borderRadius: 8, fontSize: 12.5, fontWeight: 700 }}>
+                  Join t.me/testasprep
+                </a>
+                <a href={CONFIG.loginUrl} target="_blank" rel="noopener noreferrer" style={{ display: "block", textAlign: "center", padding: "8px 12px", borderRadius: 8, fontSize: 12.5, fontWeight: 700, border: "1px solid var(--border-strong)", color: "var(--text-primary)" }}>
+                  Login to Platform
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* Main Layout Container: Sidebar + Content */}
-      <div style={{ maxWidth: 1380, margin: "0 auto", padding: "32px 24px", display: "grid", gridTemplateColumns: "280px 1fr", gap: 40 }}>
+      <div className="docs-layout">
 
         {/* Sticky Table of Contents Sidebar */}
-        <aside style={{ position: "sticky", top: 84, height: "calc(100vh - 108px)", overflowY: "auto", paddingRight: 8 }}>
+        <aside className="docs-sidebar">
           <div style={{ fontSize: 11, fontWeight: 800, textTransform: "uppercase", letterSpacing: "0.08em", color: "var(--text-tertiary)", marginBottom: 14 }}>
             Documentation Index
           </div>
@@ -2533,6 +2647,315 @@ export default function DocsPage() {
             </div>
           </section>
 
+          {/* Section 20: Official Digital TestAS 2025/2026 Blueprint & Scoring Matrix */}
+          <section id="official-blueprint" style={{ scrollMarginTop: 100, marginBottom: 56 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+              <Calculator size={24} style={{ color: "var(--accent-primary)" }} />
+              <h2 style={{ fontSize: "clamp(1.4rem, 2.5vw, 1.75rem)", fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
+                20. Official Digital TestAS Blueprint & Scoring Matrix
+              </h2>
+            </div>
+
+            <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 20 }}>
+              The <strong>Digital TestAS</strong> (administered by g.a.s.t. / ITB Consulting at licensed global test centers in English or German) runs approximately <strong>3.5 hours</strong> and evaluates general cognitive aptitude alongside subject-specific academic readiness. TestAS Mastery mirrors these exact timings, item counts, and scoring transformations.
+            </p>
+
+            <div className="responsive-table-wrap" style={{ marginBottom: 24 }}>
+              <table>
+                <thead>
+                  <tr style={{ background: "var(--bg-subtle)", textAlign: "left", fontSize: 12, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--text-tertiary)" }}>
+                    <th style={{ padding: "14px 16px" }}>Exam Phase</th>
+                    <th style={{ padding: "14px 16px" }}>Subtests / Structure</th>
+                    <th style={{ padding: "14px 16px" }}>Items</th>
+                    <th style={{ padding: "14px 16px" }}>Official Time</th>
+                    <th style={{ padding: "14px 16px" }}>Platform Route</th>
+                  </tr>
+                </thead>
+                <tbody style={{ fontSize: 13.5, color: "var(--text-secondary)" }}>
+                  <tr style={{ borderTop: "1px solid var(--border-subtle)" }}>
+                    <td style={{ padding: "14px 16px", fontWeight: 700, color: "var(--text-primary)" }}>Core: Figure Sequences</td>
+                    <td style={{ padding: "14px 16px" }}>Visual pattern rules, rotation, scaling, shading, mirroring</td>
+                    <td style={{ padding: "14px 16px" }}>20 items</td>
+                    <td style={{ padding: "14px 16px" }}>25 min (1,500s)</td>
+                    <td style={{ padding: "14px 16px", fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--accent-primary)" }}>/figure-sequence</td>
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border-subtle)" }}>
+                    <td style={{ padding: "14px 16px", fontWeight: 700, color: "var(--text-primary)" }}>Core: Math Equations</td>
+                    <td style={{ padding: "14px 16px" }}>Non-calculator multi-variable systems (unknowns 1–20)</td>
+                    <td style={{ padding: "14px 16px" }}>20 items</td>
+                    <td style={{ padding: "14px 16px" }}>25 min (1,500s)</td>
+                    <td style={{ padding: "14px 16px", fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--accent-primary)" }}>/math</td>
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border-subtle)" }}>
+                    <td style={{ padding: "14px 16px", fontWeight: 700, color: "var(--text-primary)" }}>Core: Latin Squares</td>
+                    <td style={{ padding: "14px 16px" }}>5×5 A–E deductive grids (unique row/column constraints)</td>
+                    <td style={{ padding: "14px 16px" }}>20 items</td>
+                    <td style={{ padding: "14px 16px" }}>25 min (1,500s)</td>
+                    <td style={{ padding: "14px 16px", fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--accent-primary)" }}>/latin-square</td>
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border-subtle)" }}>
+                    <td style={{ padding: "14px 16px", fontWeight: 700, color: "var(--text-primary)" }}>Intermission</td>
+                    <td style={{ padding: "14px 16px" }}>Mandatory scheduled rest between Core and Subject</td>
+                    <td style={{ padding: "14px 16px" }}>—</td>
+                    <td style={{ padding: "14px 16px" }}>30 min</td>
+                    <td style={{ padding: "14px 16px", fontFamily: "var(--font-mono)", fontSize: 12 }}>/exam</td>
+                  </tr>
+                  <tr style={{ borderTop: "1px solid var(--border-subtle)" }}>
+                    <td style={{ padding: "14px 16px", fontWeight: 700, color: "var(--text-primary)" }}>Subject Module (1 of 6)</td>
+                    <td style={{ padding: "14px 16px" }}>10–15 thematic testlets (4–8 questions per testlet)</td>
+                    <td style={{ padding: "14px 16px" }}>45 items (sim)</td>
+                    <td style={{ padding: "14px 16px" }}>90 min (5,400s)</td>
+                    <td style={{ padding: "14px 16px", fontFamily: "var(--font-mono)", fontSize: 12, color: "var(--emerald-primary)" }}>/exam</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
+              <div className="saas-callout">
+                <div style={{ fontWeight: 800, marginBottom: 6 }}>Bidirectional Score Conversion (Digital 0–200 ↔ Paper 70–130)</div>
+                TestAS Mastery implements the official conversion in <code>src/utils/testasScoring.ts</code>:
+                <div className="saas-code-block" style={{ marginTop: 10 }}>
+                  Digital_Score = (Paper_Standard_Score - 80) * 5{"\n"}
+                  Overall_Score = Core_Digital (0–200) + Subject_Digital (0–200){"\n"}
+                  Percentile    = Gaussian_CDF(z) via Abramowitz &amp; Stegun (1–99%)
+                </div>
+                <div style={{ marginTop: 8, fontSize: 13, color: "var(--text-secondary)" }}>
+                  <strong>Benchmarks:</strong> 100 = statistical mean; &gt;150 = above average; 200 = top ~2% (equivalent to 120–130 on the legacy paper scale).
+                </div>
+              </div>
+
+              <div className="saas-callout emerald">
+                <div style={{ fontWeight: 800, marginBottom: 6 }}>Modified Bavarian Formula (/grade-converter)</div>
+                Used by German universities &amp; Uni-Assist to convert international GPAs to the German 1.0 (best) – 4.0 (minimum pass) scale across 7 country presets (US 4.0, India % &amp; 10-pt CGPA, Pakistan %, China %, IB 45, UK %):
+                <div className="saas-code-block" style={{ marginTop: 10 }}>
+                  N = 1 + 3 * ((N_max - N_d) / (N_max - N_min))
+                </div>
+                <div style={{ marginTop: 8, fontSize: 13, color: "var(--text-secondary)" }}>
+                  Includes TestAS Numerus Clausus (NC) bonus simulation and target score pace projections.
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Section 21: All 6 Subject Modules, Life Sciences, MIN & 32-Book Encrypted Library */}
+          <section id="life-sciences-min" style={{ scrollMarginTop: 100, marginBottom: 56 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+              <Dna size={24} style={{ color: "var(--emerald-primary)" }} />
+              <h2 style={{ fontSize: "clamp(1.4rem, 2.5vw, 1.75rem)", fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
+                21. All 6 Subject Modules & 32-Book AES-256 Encrypted Library
+              </h2>
+            </div>
+
+            <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 20 }}>
+              Beyond the Core Module, TestAS Mastery provides dedicated interactive laboratories and case-study testlets for all <strong>six official Digital TestAS Subject Modules</strong>, paired with an encrypted 32-volume PDF reference library.
+            </p>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(290px, 1fr))", gap: 16, marginBottom: 24 }}>
+              {[
+                {
+                  title: "Life Sciences (/life-sciences)",
+                  badge: "Digital Only",
+                  color: "var(--emerald-primary)",
+                  topics: "Molecular Genetics & CRISPR, Biochemistry & Bioenergetics, Cell Biology & Signaling, Evolution & Population Ecology, Plant Physiology & Microbiology, Biotech & Bioinformatics.",
+                },
+                {
+                  title: "MIN: Math, CS & Natural Sciences (/min)",
+                  badge: "STEM Core",
+                  color: "var(--accent-primary)",
+                  topics: "Computer Science & Algorithms, Mathematics & Linear Algebra, Physics & Quantum Mechanics, Chemistry & Reaction Kinetics, Geosciences & Geophysics.",
+                },
+                {
+                  title: "Engineering (/engineering)",
+                  badge: "4 Case Studies + 21 Qs",
+                  color: "#8b5cf6",
+                  topics: "Mechanics & Statics, Thermodynamics & Heat Transfer, Electrical Circuits & Loops, Materials Science & Engineering Design.",
+                },
+                {
+                  title: "Medicine (/medicine)",
+                  badge: "Clinical & Bio",
+                  color: "var(--rose-primary)",
+                  topics: "Human Anatomy & Cardiovascular Mechanics, Physiology & Endocrine Systems, Cell Biology & Genetics, Biochemistry & Behavioral Science.",
+                },
+                {
+                  title: "Economics (/economics)",
+                  badge: "Business & Econ",
+                  color: "var(--amber-primary)",
+                  topics: "Microeconomics & Elasticity, Macroeconomics & Policy, Finance & Capital Markets, Global Trade & Business Strategy.",
+                },
+                {
+                  title: "Humanities & Social Sciences (/humanities)",
+                  badge: "Critical Analysis",
+                  color: "#0ea5e9",
+                  topics: "Philosophy & Ethics, Sociology & Culture, History & Governance, Linguistics & Media Comprehension.",
+                },
+              ].map((mod) => (
+                <div
+                  key={mod.title}
+                  className="modern-card"
+                  style={{
+                    padding: 20,
+                    borderRadius: 16,
+                    border: "1px solid var(--border-subtle)",
+                    background: "var(--bg-surface)",
+                  }}
+                >
+                  <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, marginBottom: 8 }}>
+                    <span style={{ fontWeight: 800, fontSize: 15, color: "var(--text-primary)" }}>{mod.title}</span>
+                    <span style={{ fontSize: 10, fontWeight: 800, padding: "3px 8px", borderRadius: 999, background: "var(--bg-subtle)", color: mod.color }}>
+                      {mod.badge}
+                    </span>
+                  </div>
+                  <p style={{ fontSize: 13, color: "var(--text-secondary)", lineHeight: 1.6, margin: 0 }}>{mod.topics}</p>
+                </div>
+              ))}
+            </div>
+
+            <div className="saas-callout amber">
+              <div style={{ fontWeight: 800, marginBottom: 6 }}>AES-256-CBC Encrypted 32-Book PDF Library (/library)</div>
+              All 32 preparation books in <code>backend/secure-pdf-library/*.pdf.enc</code> (covering Digital TestAS DE/EN, Engineering 1–5, Medicine 1–3, MIN 1–3, Economics, Computer Science, and TestDaF/Goethe B2–C1) are decrypted on-the-fly via <code>GET /api/books/:id/read</code> using <strong>AES-256-CBC</strong> (SHA-256 key derivation + 16-byte prepended IV) and streamed with <code>Cache-Control: no-store</code> into an in-browser PDF.js viewer with background prefetching and PostgreSQL reading progress sync.
+            </div>
+          </section>
+
+          {/* Section 22: SaaS Platform Architecture, Security & API Reference */}
+          <section id="saas-architecture" style={{ scrollMarginTop: 100, marginBottom: 56 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+              <Server size={24} style={{ color: "var(--accent-primary)" }} />
+              <h2 style={{ fontSize: "clamp(1.4rem, 2.5vw, 1.75rem)", fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
+                22. SaaS Platform Architecture, Security & API Reference
+              </h2>
+            </div>
+
+            <p style={{ fontSize: 15, color: "var(--text-secondary)", lineHeight: 1.7, marginBottom: 20 }}>
+              TestAS Mastery is engineered as a full-stack, production-hardened SaaS application with lazy-loaded client routes, PostgreSQL transactional integrity, geo-verified payments, and multi-provider AI orchestration.
+            </p>
+
+            <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16, marginBottom: 20 }}>
+              <div className="modern-card" style={{ padding: 20, borderRadius: 16, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 15, color: "var(--accent-primary)", marginBottom: 10 }}>
+                  <Code2 size={18} /> Frontend Stack
+                </div>
+                <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, color: "var(--text-secondary)", lineHeight: 1.75 }}>
+                  <li>React 19 + TypeScript 6 + Vite 8 + PWA</li>
+                  <li>Tailwind CSS v4 + Framer Motion 12</li>
+                  <li>Zustand 5 state + IndexedDB (<code>idb</code>) + <code>localStorage</code> Mistake Book &amp; Non-Repeating Engine</li>
+                  <li>Konva / React-Konva &amp; D3 v7 for Figure Sequences &amp; Cognitive Radar</li>
+                </ul>
+              </div>
+
+              <div className="modern-card" style={{ padding: 20, borderRadius: 16, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 15, color: "var(--emerald-primary)", marginBottom: 10 }}>
+                  <Database size={18} /> Backend &amp; PostgreSQL (9 Tables)
+                </div>
+                <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, color: "var(--text-secondary)", lineHeight: 1.75 }}>
+                  <li>Node.js ESM + Express 4 + <code>pg.Pool</code> with DNS fallback</li>
+                  <li>Tables: <code>users</code>, <code>used_payment_ids</code>, <code>password_reset_tokens</code>, <code>daily_challenges</code>, <code>exam_sessions</code>, <code>practice_sessions</code>, <code>subject_practice_sessions</code>, <code>user_achievements</code>, <code>otp_store</code></li>
+                  <li>DB triggers auto-sync subscription expiry &amp; XP/level reconciliation</li>
+                </ul>
+              </div>
+
+              <div className="modern-card" style={{ padding: 20, borderRadius: 16, border: "1px solid var(--border-subtle)", background: "var(--bg-surface)" }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 8, fontWeight: 800, fontSize: 15, color: "var(--amber-primary)", marginBottom: 10 }}>
+                  <ShieldCheck size={18} /> Auth, Payments &amp; AI Security
+                </div>
+                <ul style={{ margin: 0, paddingLeft: 18, fontSize: 13.5, color: "var(--text-secondary)", lineHeight: 1.75 }}>
+                  <li>6-digit <code>crypto.randomInt</code> OTP via Brevo API + <code>httpOnly</code> JWT + Google OAuth</li>
+                  <li>Geo-enforced Razorpay: INR (₹799 / ₹1,499 / ₹1,999) vs USD ($8.99 / $16.99 / $23.99) with HMAC-SHA256 webhook &amp; replay protection</li>
+                  <li>NVIDIA NIM + OpenRouter multi-key fallback &amp; Vision models (2-month &amp; 3-month plans)</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="saas-code-block">
+              <strong>Core API Surface:</strong>{" "}
+              /api/auth/* (send-otp, verify-otp, login, google, me) | /api/subscription/usage (5/day trial gate) | /api/exam/session &amp; /history | /api/everyday/* (15-Q daily challenge) | /api/books/:id/read (AES-256 stream) | /api/payment/* (geo, create-order, verify, webhook) | /api/ai/* (chat, vision, status)
+            </div>
+          </section>
+
+          {/* Section 23: Comprehensive Candidate & Technical FAQ */}
+          <section id="faq-reference" style={{ scrollMarginTop: 100, marginBottom: 56 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 14 }}>
+              <HelpCircle size={24} style={{ color: "var(--emerald-primary)" }} />
+              <h2 style={{ fontSize: "clamp(1.4rem, 2.5vw, 1.75rem)", fontWeight: 800, margin: 0, color: "var(--text-primary)" }}>
+                23. Comprehensive Candidate & Technical FAQ
+              </h2>
+            </div>
+
+            <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              {[
+                {
+                  q: "What is the difference between Digital TestAS and Paper-based TestAS?",
+                  a: "The Digital TestAS is taken on a computer at licensed test centers over ~3.5 hours (90-min Core Module with 3×25-min subtests of 20 items each, 30-min break, and 90-min Subject Module with 10–15 testlets). It uses a 0–200 score per module (0–400 overall), whereas the legacy paper format uses a 70–130 standard score scale. TestAS Mastery supports bidirectional conversion via Digital = (Paper - 80) * 5.",
+                },
+                {
+                  q: "What is included in the Free Trial vs. Paid Subscription Plans?",
+                  a: "Free accounts receive 5 daily procedural practice puzzles in each Core subtest (Latin Squares, Figure Sequences, Math Reasoning), plus unrestricted access to the Bavarian Formula Grade Converter (/grade-converter), Germany Application Hub (/application-hub), Study Plan Wizard (/study-plan), and official TestAS Guide (/testas-guide). Paid Monthly, Bimonthly, and Quarterly plans unlock full-length timed Exam Simulations (/exam), up to 3 Subject Modules, the 32-book AES-256 encrypted PDF library (/library), and (on Bimonthly & Quarterly plans) the AI Neural Tutor (/ai-tutor).",
+                },
+                {
+                  q: "How does the Bavarian Formula Grade Converter work for German admissions?",
+                  a: "The Modified Bavarian Formula N = 1 + 3 * ((N_max - N_d) / (N_max - N_min)) maps your home country GPA/percentage onto the German 1.0–4.0 grading scale. TestAS Mastery includes 7 built-in country presets (US 4.0 GPA, India % & 10-pt CGPA, Pakistan %, China %, IB 45, UK %) and simulates how a high TestAS score improves your Numerus Clausus (NC) ranking.",
+                },
+                {
+                  q: "How does the Non-Repeating Question Engine & Mistake Book prevent duplicate practice?",
+                  a: "Every solved question ID is tracked per module and difficulty tier in localStorage (testas_exam_answered_) so you never see repeated items until the entire pool is exhausted, while wrong answers are automatically logged to the Mistake Book (testas_mistake_book) for targeted review.",
+                },
+                {
+                  q: "How are payments and regional pricing secured?",
+                  a: "Pricing is automatically geo-resolved server-side via /api/geo (INR ₹799/₹1,499/₹1,999 in India; USD $8.99/$16.99/$23.99 globally). All Razorpay orders are verified with HMAC-SHA256 signatures and atomic payment_id replay protection in PostgreSQL.",
+                },
+              ].map((item, idx) => {
+                const isOpen = openFaq === idx;
+                return (
+                  <div
+                    key={idx}
+                    style={{
+                      borderRadius: 14,
+                      border: "1px solid var(--border-subtle)",
+                      background: "var(--bg-surface)",
+                      overflow: "hidden",
+                    }}
+                  >
+                    <button
+                      type="button"
+                      onClick={() => setOpenFaq(isOpen ? null : idx)}
+                      style={{
+                        width: "100%",
+                        padding: "16px 20px",
+                        background: "transparent",
+                        border: "none",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "space-between",
+                        gap: 12,
+                        textAlign: "left",
+                        cursor: "pointer",
+                        color: "var(--text-primary)",
+                        fontWeight: 700,
+                        fontSize: 15,
+                      }}
+                    >
+                      <span>{item.q}</span>
+                      <ChevronDown
+                        size={18}
+                        style={{
+                          flexShrink: 0,
+                          color: "var(--accent-primary)",
+                          transform: isOpen ? "rotate(180deg)" : "rotate(0deg)",
+                          transition: "transform 0.2s ease",
+                        }}
+                      />
+                    </button>
+                    {isOpen && (
+                      <div style={{ padding: "0 20px 18px 20px", fontSize: 14, color: "var(--text-secondary)", lineHeight: 1.7 }}>
+                        {item.a}
+                      </div>
+                    )}
+                  </div>
+                );
+              })}
+            </div>
+          </section>
+
           {/* Footer Disclaimer & Legal Links */}
           <footer
             style={{
@@ -2660,7 +3083,7 @@ export default function DocsPage() {
         style={{ width: size, height: size }}
       >
         <img
-          src="/logo.png"
+          src="/logo.webp"
           alt="TestAS Mastery Official Brand Logo"
           className="animated-logo-img"
           style={{ width: "100%", height: "100%", padding: size > 60 ? 5 : 2 }}

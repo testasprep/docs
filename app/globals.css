@@ -294,3 +294,170 @@ code, kbd, pre {
   border-radius: 11px;
   background: var(--bg-surface);
 }
+
+
+/* ============================================================================
+   SaaS Documentation Responsive Layout & Enterprise Components (2026 Upgrade)
+   ============================================================================ */
+
+body {
+  overflow-x: hidden;
+}
+
+.docs-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.docs-search-wrap {
+  flex: 1 1 280px;
+  max-width: 440px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.docs-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.mobile-toc-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.docs-layout {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 24px;
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: 40px;
+}
+
+.docs-sidebar {
+  position: sticky;
+  top: 84px;
+  height: calc(100vh - 108px);
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.responsive-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border-radius: 14px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
+}
+
+.responsive-table-wrap table {
+  width: 100%;
+  min-width: 620px;
+  border-collapse: collapse;
+}
+
+.saas-callout {
+  padding: 16px 20px;
+  border-radius: 12px;
+  border-left: 4px solid var(--accent-primary);
+  background: var(--accent-light);
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+
+.saas-callout.emerald {
+  border-left-color: var(--emerald-primary);
+  background: var(--emerald-light);
+}
+
+.saas-callout.amber {
+  border-left-color: var(--amber-primary);
+  background: var(--amber-light);
+}
+
+.saas-code-block {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.6;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  overflow-x: auto;
+}
+
+.mobile-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(2, 6, 23, 0.72);
+  backdrop-filter: blur(6px);
+  display: flex;
+}
+
+.mobile-drawer-panel {
+  width: min(320px, 86vw);
+  height: 100%;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-subtle);
+  padding: 20px 16px;
+  overflow-y: auto;
+  box-shadow: var(--shadow-xl);
+}
+
+@media (max-width: 1023px) {
+  .mobile-toc-btn {
+    display: inline-flex;
+  }
+
+  .docs-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+    padding: 20px 16px;
+  }
+
+  .docs-sidebar {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .docs-header {
+    padding: 10px 14px;
+    gap: 10px;
+  }
+
+  .docs-search-wrap {
+    order: 3;
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
+
+  .hide-on-mobile {
+    display: none !important;
+  }
+}

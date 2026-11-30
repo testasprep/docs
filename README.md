@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="public/logo.png" alt="TestAS Mastery Official Logo" width="130" style="border-radius: 16px; margin-bottom: 12px;" />
+<img src="public/logo.webp" alt="TestAS Mastery Official Logo" width="130" style="border-radius: 16px; margin-bottom: 12px;" />
 
 # 🎓 TestAS Mastery — Official Documentation Portal
 
@@ -99,6 +99,7 @@ Tailored preparation modules matching the official TestAS subject streams. These
 
 | Screenshot | Subtest / Feature | Description |
 | :--- | :--- | :--- |
+| ![TestAS Mastery Logo](public/logo.webp) | **Brand Logo** | Official TestAS Mastery animated brand logo and identity badge. |
 | ![Hero Banner](public/images/testas_hero_banner.jpg) | **Academic Logic Portal** | 3D portal overview of Latin squares, figure sequences, and math reasoning. |
 | ![AI Tutor Showcase](public/images/ai_tutor_showcase.jpg) | **AI Tutor & Radar** | Enterprise AI tutor interface and 6-axis cognitive profile radar. |
 | ![Latin Square](public/images/latinsquare.png) | **Latin Square Solver** | Procedural symbol matrix generator with backtracking verification (4x4 to 7x7). |

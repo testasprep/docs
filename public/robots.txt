@@ -1,0 +1,14 @@
+# TestAS Mastery Official Documentation — Robots.txt
+# https://testasprepdocs.vercel.app
+
+User-agent: *
+Allow: /
+
+# Dedicated rules for Google AdSense & Search Crawlers
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+Sitemap: https://testasprepdocs.vercel.app/sitemap.xml
